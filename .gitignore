@@ -1,0 +1,51 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Local backups
+backup-*/
+backup_*/
+temp_konsul/
+
+# Local audit and report files
+MOODMAP-DEPLOY-AUDIT.txt
+MOODMAP-HERO-SOURCE.txt
+MOODMAP-BANNER-REPORT.txt
+
+# Logs
+*.log

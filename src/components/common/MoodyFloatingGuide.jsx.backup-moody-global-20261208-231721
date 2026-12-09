@@ -1,0 +1,129 @@
+import { useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { X, Sparkles } from 'lucide-react'
+
+const PAGE_MOOD = [
+  {
+    match: (path) => path === '/',
+    image: 'moody-wave.png',
+    title: 'Hai, teman!',
+    message: 'Selamat datang di MOODMAP. Yuk, mulai kenali dirimu hari ini.',
+  },
+  {
+    match: (path) => path.startsWith('/login') || path.startsWith('/register') || path.startsWith('/forgot-password') || path.startsWith('/reset-password'),
+    image: 'moody-happy.png',
+    title: 'Senang bertemu lagi!',
+    message: 'Pelan-pelan saja. Kamu bisa melanjutkan perjalananmu di sini.',
+  },
+  {
+    match: (path) => path.startsWith('/about') || path.startsWith('/privacy'),
+    image: 'moody-info.png',
+    title: 'Kenali MOODMAP',
+    message: 'Ruang belajar dan refleksi untuk membantu kamu memahami diri.',
+  },
+  {
+    match: (path) => path.startsWith('/dashboard'),
+    image: 'moody-wave.png',
+    title: 'Semangat!',
+    message: 'Setiap langkah kecil tetap berarti. Pilih aktivitas yang ingin kamu jelajahi.',
+  },
+  {
+    match: (path) => path.startsWith('/learn'),
+    image: 'moody-learn.png',
+    title: 'Waktunya belajar',
+    message: 'Ambil satu materi dulu. Belajar sedikit demi sedikit juga kemajuan.',
+  },
+  {
+    match: (path) => path.startsWith('/quest'),
+    image: 'moody-quest.png',
+    title: 'Siap menyelesaikan misi?',
+    message: 'Kerjakan tantangan dengan santai. Tidak perlu membandingkan dirimu dengan orang lain.',
+  },
+  {
+    match: (path) => path.startsWith('/rest'),
+    image: 'moody-rest.png',
+    title: 'Tarik napas perlahan',
+    message: 'Berikan dirimu waktu untuk beristirahat dan kembali tenang.',
+  },
+  {
+    match: (path) => path.startsWith('/konsul'),
+    image: 'moody-konsul.png',
+    title: 'Kamu tidak sendiri',
+    message: 'Mencari dukungan adalah hal yang baik. Kamu berhak merasa aman dan didengarkan.',
+  },
+  {
+    match: (path) => path.startsWith('/rewards'),
+    image: 'moody-rewards.png',
+    title: 'Rayakan progresmu!',
+    message: 'Apresiasi setiap usaha kecil yang sudah kamu lakukan.',
+  },
+  {
+    match: (path) => path.startsWith('/progress'),
+    image: 'moody-think.png',
+    title: 'Lihat perjalananmu',
+    message: 'Perkembangan tidak selalu lurus. Yang penting, kamu terus mencoba.',
+  },
+  {
+    match: (path) => path.startsWith('/profile'),
+    image: 'moody-happy.png',
+    title: 'Ini ruang pribadimu',
+    message: 'Pastikan informasi akunmu tetap sesuai dan aman.',
+  },
+]
+
+const DEFAULT_MOOD = {
+  image: 'moody-think.png',
+  title: 'Aku menemanimu',
+  message: 'Jelajahi MOODMAP sesuai kebutuhan dan kenyamananmu.',
+}
+
+export default function MoodyFloatingGuide() {
+  const { pathname } = useLocation()
+  const [dismissed, setDismissed] = useState(false)
+
+  const mood = useMemo(
+    () => PAGE_MOOD.find((item) => item.match(pathname)) || DEFAULT_MOOD,
+    [pathname],
+  )
+
+  // Re-open the guide when the user navigates to another page.
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    if (dismissed) setDismissed(false)
+  }
+
+  if (dismissed) return null
+
+  const assetBase = `${import.meta.env.BASE_URL}assets/moody/`
+
+  return (
+    <aside
+      className="fixed bottom-4 right-4 z-[60] flex max-w-[min(340px,calc(100vw-2rem))] items-end gap-2"
+      aria-label="Teman MOODY"
+    >
+      <div className="mb-2 min-w-0 rounded-2xl border border-primary/15 bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
+        <div className="mb-1 flex items-center gap-2 text-sm font-bold text-ink">
+          <Sparkles size={15} className="shrink-0 text-primary" />
+          <span>{mood.title}</span>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            className="ml-auto rounded-full p-1 text-ink-muted transition hover:bg-background hover:text-ink"
+            aria-label="Tutup MOODY"
+          >
+            <X size={15} />
+          </button>
+        </div>
+        <p className="text-xs leading-relaxed text-ink-muted">{mood.message}</p>
+      </div>
+
+      <img
+        src={`${assetBase}${mood.image}`}
+        alt="MOODY, teman refleksi MOODMAP"
+        className="h-24 w-24 shrink-0 object-contain drop-shadow-lg sm:h-32 sm:w-32"
+        loading="lazy"
+      />
+    </aside>
+  )
+}
