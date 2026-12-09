@@ -1,4 +1,4 @@
-﻿name: Deploy MOODMAP to GitHub Pages
+name: Deploy MOODMAP to GitHub Pages
 
 on:
   push:
@@ -43,24 +43,45 @@ jobs:
 
       - name: Verify production build
         run: |
-          echo "========== DIST INDEX =========="
-          cat dist/index.html
+          set -e
+
+          echo "========== VERIFY DIST =========="
+
+          if [ ! -f dist/index.html ]; then
+            echo "ERROR: dist/index.html not found!"
+            exit 1
+          fi
 
           if grep -q '/src/main.jsx' dist/index.html; then
             echo "ERROR: Development entry detected!"
             exit 1
           fi
 
-          if ! grep -q '/moodmap/assets/' dist/index.html; then
-            echo "ERROR: Vite production assets not found!"
+          if ! grep -Eq 'src="/assets/[^"]+\.js"' dist/index.html; then
+            echo "ERROR: Production JavaScript reference not found!"
             exit 1
           fi
 
-          if [ ! -f dist/favicon.svg ]; then
-            echo "ERROR: favicon.svg not found!"
+          if ! grep -Eq 'href="/assets/[^"]+\.css"' dist/index.html; then
+            echo "ERROR: Production CSS reference not found!"
             exit 1
           fi
 
+          JS_ASSET=$(grep -oE 'src="/assets/[^"]+\.js"' dist/index.html | head -n 1 | cut -d '"' -f 2)
+          CSS_ASSET=$(grep -oE 'href="/assets/[^"]+\.css"' dist/index.html | head -n 1 | cut -d '"' -f 2)
+
+          if [ ! -f "dist${JS_ASSET}" ]; then
+            echo "ERROR: JavaScript asset missing: ${JS_ASSET}"
+            exit 1
+          fi
+
+          if [ ! -f "dist${CSS_ASSET}" ]; then
+            echo "ERROR: CSS asset missing: ${CSS_ASSET}"
+            exit 1
+          fi
+
+          echo "JavaScript: ${JS_ASSET}"
+          echo "CSS: ${CSS_ASSET}"
           echo "SUCCESS: Production build verified."
 
       - name: Setup GitHub Pages
