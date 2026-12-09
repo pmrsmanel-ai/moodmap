@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -32,28 +32,54 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build application
+      - name: Clean previous build
+        run: rm -rf dist
+
+      - name: Build MOODMAP
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
+      - name: Verify production build
+        run: |
+          echo "========== DIST INDEX =========="
+          cat dist/index.html
+
+          if grep -q '/src/main.jsx' dist/index.html; then
+            echo "ERROR: Development entry detected!"
+            exit 1
+          fi
+
+          if ! grep -q '/moodmap/assets/' dist/index.html; then
+            echo "ERROR: Vite production assets not found!"
+            exit 1
+          fi
+
+          if [ ! -f dist/favicon.svg ]; then
+            echo "ERROR: favicon.svg not found!"
+            exit 1
+          fi
+
+          echo "SUCCESS: Production build verified."
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload build
+      - name: Upload verified build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: dist
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
 
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy verified artifact
         id: deployment
         uses: actions/deploy-pages@v4
