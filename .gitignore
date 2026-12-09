@@ -49,3 +49,9 @@ MOODMAP-BANNER-REPORT.txt
 
 # Logs
 *.log
+
+# Backup files inside project directories
+**/*.backup-*
+**/*.backup_*
+**/*.fix-backup-*
+**/*.backup
