@@ -88,11 +88,11 @@ const selfCareItems = [
 const LEVEL_SIZE = 200
 
 const levels = [
-  { level: 1, name: 'Wellness Beginner', icon: '🌱' },
-  { level: 2, name: 'Self-Care Explorer', icon: '🌿' },
-  { level: 3, name: 'Mindful Soul', icon: '🧘' },
-  { level: 4, name: 'Wellness Champion', icon: '💜' },
-  { level: 5, name: 'MOODY Master', icon: '🏆' },
+  { level: 1, name: 'Wellness Beginner', icon: '\u{1F331}' },
+  { level: 2, name: 'Self-Care Explorer', icon: '\u{1F33F}' },
+  { level: 3, name: 'Mindful Soul', icon: '\u{1F9D8}' },
+  { level: 4, name: 'Wellness Champion', icon: '\u{1F49C}' },
+  { level: 5, name: 'MOODY Master', icon: '\u{1F3C6}' },
 ]
 
 const badgeConfig = [
@@ -100,35 +100,35 @@ const badgeConfig = [
     id: 'first-step',
     name: 'First Step',
     description: 'Selesaikan aktivitas pertamamu.',
-    icon: '🌱',
+    icon: '\u{1F331}',
     requirement: 10,
   },
   {
     id: 'calm-mind',
     name: 'Calm Mind',
     description: 'Kumpulkan 20 XP.',
-    icon: '🧘',
+    icon: '\u{1F9D8}',
     requirement: 20,
   },
   {
     id: 'self-lover',
     name: 'Self-Lover',
     description: 'Kumpulkan 30 XP.',
-    icon: '💜',
+    icon: '\u{1F49C}',
     requirement: 30,
   },
   {
     id: 'wellness-star',
     name: 'Wellness Star',
     description: 'Kumpulkan 60 XP.',
-    icon: '⭐',
+    icon: '\u{2B50}',
     requirement: 60,
   },
   {
     id: 'wellness-master',
     name: 'Wellness Master',
     description: 'Kumpulkan 100 XP.',
-    icon: '🏆',
+    icon: '\u{1F3C6}',
     requirement: 100,
   },
 ]
@@ -383,7 +383,7 @@ export default function RestPage() {
   // ===================================================
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 pb-8">
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-3 pb-6 sm:space-y-7 sm:px-0 sm:pb-8">
 
       {/* =================================================
           REWARD NOTIFICATION
@@ -422,7 +422,7 @@ export default function RestPage() {
         title="Ruang Tenangmu"
         description="Tidak apa-apa untuk berhenti sejenak. Luangkan waktu untuk memahami perasaan dan merawat dirimu."
         image="moody-rest.png"
-        meta={<span>Breathing · Grounding · Journaling · Self-Care</span>}
+        meta={<span>Breathing Â· Grounding Â· Journaling Â· Self-Care</span>}
       />
 
       {/* =================================================
@@ -455,7 +455,7 @@ export default function RestPage() {
 
         {/* LEVEL CARD */}
 
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary p-5 text-white shadow-elevated sm:p-7">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary to-secondary p-4 text-white shadow-elevated sm:p-7">
 
           <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-white/10" />
 
@@ -485,7 +485,7 @@ export default function RestPage() {
 
             </div>
 
-            <div className="mt-7">
+            <div className="mt-5 sm:mt-7">
 
               <div className="mb-2 flex items-center justify-between text-xs">
 
@@ -532,7 +532,7 @@ export default function RestPage() {
 
             </div>
 
-            <div className="mt-6 flex items-center justify-between rounded-2xl bg-white/15 p-4">
+            <div className="mt-5 flex items-center justify-between rounded-xl bg-white/15 p-3 sm:mt-6 sm:rounded-2xl sm:p-4">
 
               <div className="flex items-center gap-3">
 
@@ -562,7 +562,7 @@ export default function RestPage() {
 
         {/* BADGES */}
 
-        <div className="rounded-3xl border border-border bg-white p-5 shadow-soft sm:p-6">
+        <div className="rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-3xl sm:p-6">
 
           <div className="mb-5 flex items-center justify-between">
 
@@ -586,7 +586,7 @@ export default function RestPage() {
 
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
 
             {badgeConfig.map((badge) => {
 
@@ -595,14 +595,14 @@ export default function RestPage() {
               return (
                 <div
                   key={badge.id}
-                  className={`relative flex flex-col items-center rounded-2xl border p-4 text-center transition ${
+                  className={`relative flex flex-col items-center rounded-xl border p-3 text-center transition sm:rounded-2xl sm:p-4 ${
                     unlocked
                       ? 'border-primary/20 bg-primary-soft'
                       : 'border-border bg-background opacity-65'
                   }`}
                 >
 
-                  <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
+                  <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-2xl shadow-sm sm:mb-3 sm:h-14 sm:w-14 sm:rounded-2xl sm:text-3xl">
                     {unlocked ? badge.icon : <Lock size={22} className="text-ink-muted" />}
                   </div>
 
@@ -639,9 +639,9 @@ export default function RestPage() {
 
         {/* REWARD HISTORY */}
 
-        <div className="flex items-center gap-3 rounded-2xl border border-border bg-white p-4">
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 sm:rounded-2xl sm:p-4">
 
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-warning-soft">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-warning-soft">
             <Gift className="text-warning" size={22} />
           </div>
 
@@ -700,7 +700,7 @@ export default function RestPage() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 aria-pressed={active}
-                className={`flex min-h-14 items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-semibold transition sm:text-sm ${
+                className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl border px-2 py-2.5 text-[11px] font-semibold transition sm:min-h-14 sm:gap-2 sm:px-3 sm:py-3 sm:text-sm ${
                   active
                     ? 'border-primary bg-primary-soft text-primary'
                     : 'border-border bg-white text-ink-secondary hover:border-primary/40'
@@ -722,7 +722,7 @@ export default function RestPage() {
 
       {activeTab === 'breathing' && (
 
-        <section className="rounded-3xl border border-border bg-white p-5 shadow-soft sm:p-8">
+        <section className="rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-3xl sm:p-8">
 
           <div className="mb-6 text-center">
 
@@ -741,12 +741,12 @@ export default function RestPage() {
 
           </div>
 
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-4 sm:gap-6">
 
-            <div className="relative flex h-64 w-64 items-center justify-center">
+            <div className="relative flex h-52 w-52 items-center justify-center sm:h-64 sm:w-64">
 
               <div
-                className={`absolute h-52 w-52 rounded-full bg-primary/10 transition-transform duration-[4000ms] ease-in-out ${
+                className={`absolute h-44 w-44 rounded-full sm:h-52 sm:w-52 bg-primary/10 transition-transform duration-[4000ms] ease-in-out ${
                   isRunning && breathingPhase === 'Tarik Napas'
                     ? 'scale-100'
                     : 'scale-75'
@@ -754,7 +754,7 @@ export default function RestPage() {
               />
 
               <div
-                className={`relative flex h-40 w-40 flex-col items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-white shadow-elevated transition-transform duration-[4000ms] ease-in-out ${
+                className={`relative flex h-36 w-36 flex-col items-center justify-center sm:h-40 sm:w-40 rounded-full bg-gradient-to-br from-primary to-secondary text-white shadow-elevated transition-transform duration-[4000ms] ease-in-out ${
                   isRunning && breathingPhase === 'Tarik Napas'
                     ? 'scale-110'
                     : 'scale-90'
@@ -800,7 +800,7 @@ export default function RestPage() {
 
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex w-full max-w-xs gap-2 sm:gap-3">
 
               <button
                 type="button"
@@ -810,7 +810,7 @@ export default function RestPage() {
                     : startBreathing
                 }
                 disabled={claimedRewards.includes('breathing')}
-                className="flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-2 flex-1 justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold sm:px-6 text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
 
                 {isRunning
@@ -829,7 +829,7 @@ export default function RestPage() {
                 type="button"
                 onClick={resetBreathing}
                 disabled={claimedRewards.includes('breathing')}
-                className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-ink-secondary transition hover:bg-background disabled:opacity-50"
+                className="flex items-center gap-2 shrink-0 rounded-xl border border-border px-4 py-3 text-ink-secondary transition hover:bg-background disabled:opacity-50"
                 aria-label="Ulang dari awal"
               >
                 <RotateCcw size={18} />
@@ -861,7 +861,7 @@ export default function RestPage() {
 
       {activeTab === 'grounding' && (
 
-        <section className="space-y-5 rounded-3xl border border-border bg-white p-5 shadow-soft sm:p-8">
+        <section className="space-y-5 rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-3xl sm:p-8">
 
           <div>
 
@@ -914,14 +914,14 @@ export default function RestPage() {
                   type="button"
                   key={item.count}
                   onClick={() => toggleGrounding(index)}
-                  className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition ${
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition sm:gap-4 sm:rounded-2xl sm:p-4 ${
                     done
                       ? 'border-primary bg-primary-soft'
                       : 'border-border hover:border-primary/40'
                   }`}
                 >
 
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft font-display text-xl font-bold text-primary">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft font-display text-lg sm:h-12 sm:w-12 sm:text-xl font-bold text-primary">
                     {item.count}
                   </div>
 
@@ -952,7 +952,7 @@ export default function RestPage() {
 
           {groundingDone.length === 5 && (
 
-            <div className="rounded-2xl bg-success-soft p-4 text-center">
+            <div className="rounded-xl bg-success-soft p-3 text-center sm:rounded-2xl sm:p-4">
 
               <CheckCircle2
                 className="mx-auto text-success"
@@ -998,7 +998,7 @@ export default function RestPage() {
 
       {activeTab === 'journal' && (
 
-        <section className="space-y-5 rounded-3xl border border-border bg-white p-5 shadow-soft sm:p-8">
+        <section className="space-y-5 rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-3xl sm:p-8">
 
           <div>
 
@@ -1017,7 +1017,7 @@ export default function RestPage() {
 
           </div>
 
-          <div className="rounded-2xl bg-primary-soft p-5">
+          <div className="rounded-xl bg-primary-soft p-4 sm:rounded-2xl sm:p-5">
 
             <Sparkles className="mb-3 text-primary" size={22} />
 
@@ -1034,7 +1034,7 @@ export default function RestPage() {
               onClick={changePrompt}
               className="mt-3 text-xs font-semibold text-primary hover:underline"
             >
-              Ganti pertanyaan →
+              Ganti pertanyaan â†’
             </button>
 
           </div>
@@ -1048,7 +1048,7 @@ export default function RestPage() {
             rows={7}
             maxLength={2000}
             placeholder="Tuliskan isi pikiran dan perasaanmu di sini..."
-            className="w-full resize-y rounded-2xl border border-border bg-background p-4 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
+            className="w-full resize-y rounded-xl border border-border bg-background p-3 text-sm sm:rounded-2xl sm:p-4 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
           />
 
           <div className="flex justify-between text-xs text-ink-muted">
@@ -1111,7 +1111,7 @@ export default function RestPage() {
 
       {activeTab === 'selfcare' && (
 
-        <section className="space-y-5 rounded-3xl border border-border bg-white p-5 shadow-soft sm:p-8">
+        <section className="space-y-5 rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-3xl sm:p-8">
 
           <div>
 
@@ -1120,7 +1120,7 @@ export default function RestPage() {
             </span>
 
             <h2 className="mt-2 font-display text-xl font-bold text-ink">
-              Hal Kecil, Arti Besar 💜
+              Hal Kecil, Arti Besar ðŸ’œ
             </h2>
 
             <p className="mt-2 text-sm text-ink-muted">
@@ -1171,7 +1171,7 @@ export default function RestPage() {
                   type="button"
                   key={item}
                   onClick={() => toggleCare(index)}
-                  className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left transition ${
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition sm:p-4 ${
                     done
                       ? 'border-success bg-success-soft'
                       : 'border-border hover:border-primary/40'
@@ -1215,7 +1215,7 @@ export default function RestPage() {
 
           {completedCare >= 3 && (
 
-            <div className="rounded-2xl bg-success-soft p-4 text-center">
+            <div className="rounded-xl bg-success-soft p-3 text-center sm:rounded-2xl sm:p-4">
 
               <Sparkles
                 className="mx-auto text-success"
@@ -1246,7 +1246,7 @@ export default function RestPage() {
 
           {completedCare === selfCareItems.length && (
 
-            <div className="rounded-2xl border border-primary/20 p-4 text-center">
+            <div className="rounded-xl border border-primary/20 p-3 text-center sm:rounded-2xl sm:p-4">
 
               <Star className="mx-auto text-primary" size={25} />
 
@@ -1293,3 +1293,4 @@ export default function RestPage() {
     </div>
   )
 }
+

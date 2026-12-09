@@ -9,6 +9,7 @@ import {
   ChartNoAxesCombined,
   Trophy,
   UserRound,
+  ChevronRight,
 } from 'lucide-react'
 
 const LOGO_URL = `${import.meta.env.BASE_URL}assets/moody/moodmap-logo.png`
@@ -35,32 +36,35 @@ const navigation = [
 
 export default function DashboardSidebar({ onNavigate }) {
   return (
-    <aside className="flex h-full w-full flex-col bg-white">
+    <aside className="flex h-full w-full flex-col overflow-hidden bg-white">
 
-      {/* BRAND LOGO */}
-      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-border px-6">
+      {/* BRAND */}
+      <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-border px-5">
         <img
           src={LOGO_URL}
           alt="MOODMAP Logo"
-          className="h-11 w-11 shrink-0 object-contain"
+          className="h-10 w-10 shrink-0 object-contain"
         />
 
         <div className="min-w-0">
-          <h1 className="font-display text-lg font-bold text-ink">
+          <h1 className="font-display text-base font-bold leading-tight text-primary">
             MOODMAP
           </h1>
-          <p className="text-[10px] text-ink-muted">
+          <p className="mt-0.5 text-[10px] text-ink-muted">
             Mental Wellness Platform
           </p>
         </div>
       </div>
 
       {/* NAVIGATION */}
-      <div className="flex-1 space-y-7 overflow-y-auto px-4 py-7">
-
+      <nav
+        aria-label="Navigasi dashboard"
+        className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-3 py-5"
+      >
         {navigation.map((group) => (
           <div key={group.label}>
-            <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-widest text-ink-muted">
+
+            <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-ink-muted">
               {group.label}
             </p>
 
@@ -72,28 +76,47 @@ export default function DashboardSidebar({ onNavigate }) {
                   <NavLink
                     key={item.path}
                     to={item.path}
+                    end={item.path === '/dashboard'}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                      `group flex min-h-10 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
                         isActive
-                          ? 'bg-primary-soft text-primary'
-                          : 'text-ink-secondary hover:bg-background hover:text-primary'
+                          ? 'bg-primary-soft font-semibold text-primary'
+                          : 'font-medium text-ink-secondary hover:bg-background hover:text-primary'
                       }`
                     }
                   >
-                    <Icon size={19} />
-                    {item.name}
+                    {({ isActive }) => (
+                      <>
+                        <Icon
+                          size={19}
+                          strokeWidth={isActive ? 2.4 : 1.8}
+                          className="shrink-0"
+                        />
+
+                        <span className="min-w-0 flex-1">
+                          {item.name}
+                        </span>
+
+                        {isActive && (
+                          <ChevronRight
+                            size={15}
+                            className="shrink-0 text-primary"
+                          />
+                        )}
+                      </>
+                    )}
                   </NavLink>
                 )
               })}
             </div>
+
           </div>
         ))}
-
-      </div>
+      </nav>
 
       {/* PROFILE */}
-      <div className="shrink-0 border-t border-border p-4">
+      <div className="shrink-0 border-t border-border bg-white p-3">
         <NavLink
           to="/profile"
           onClick={onNavigate}
@@ -101,15 +124,15 @@ export default function DashboardSidebar({ onNavigate }) {
             `flex items-center gap-3 rounded-xl p-3 transition ${
               isActive
                 ? 'bg-primary-soft text-primary'
-                : 'hover:bg-background'
+                : 'text-ink-secondary hover:bg-background'
             }`
           }
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-soft text-primary">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-soft text-primary">
             <UserRound size={20} />
           </div>
 
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ink">
               My Profile
             </p>
@@ -117,6 +140,8 @@ export default function DashboardSidebar({ onNavigate }) {
               Pengaturan akun
             </p>
           </div>
+
+          <ChevronRight size={16} className="shrink-0 text-ink-muted" />
         </NavLink>
       </div>
 

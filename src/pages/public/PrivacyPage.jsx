@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   ShieldCheck,
   Database,
   LockKeyhole,
@@ -90,31 +91,34 @@ function SectionCard({ section }) {
   return (
     <article
       id={section.id}
-      className="scroll-mt-28 rounded-2xl border border-border bg-white p-6 shadow-soft sm:p-8"
+      className="scroll-mt-24 rounded-2xl border border-border bg-white p-4 shadow-soft sm:scroll-mt-28 sm:p-8"
     >
-      <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-          <Icon size={23} />
+      <div className="flex items-start gap-3 sm:gap-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:h-12 sm:w-12">
+          <Icon size={21} />
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold tracking-wider text-primary">
+            <span className="text-[10px] font-bold tracking-wider text-primary sm:text-xs">
               {section.number}
             </span>
-            <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
+            <h2 className="font-display text-base font-bold text-ink sm:text-xl">
               {section.title}
             </h2>
           </div>
 
-          <p className="text-sm leading-relaxed text-ink-muted">
+          <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
             {section.description}
           </p>
 
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-3 space-y-2.5 sm:mt-5 sm:space-y-3">
             {section.items.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary">
-                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-secondary sm:gap-3 sm:text-sm"
+              >
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
                   <ChevronRight size={13} />
                 </span>
                 <span>{item}</span>
@@ -130,52 +134,55 @@ function SectionCard({ section }) {
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-background">
+
       {/* HERO */}
-      <section className="px-5 pb-12 pt-14 sm:pb-16 sm:pt-20">
+      <section className="px-4 pb-7 pt-9 sm:px-5 sm:pb-16 sm:pt-20">
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft text-primary shadow-soft">
-              <ShieldCheck size={34} />
+
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary shadow-soft sm:mb-6 sm:h-16 sm:w-16 sm:rounded-2xl">
+              <ShieldCheck size={27} className="sm:h-[34px] sm:w-[34px]" />
             </div>
 
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-2 text-xs font-semibold text-primary">
-              <LockKeyhole size={14} />
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1.5 text-[10px] font-semibold text-primary sm:px-4 sm:py-2 sm:text-xs">
+              <LockKeyhole size={13} />
               MOODMAP PRIVACY
             </span>
 
-            <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 font-display text-2xl font-extrabold leading-tight text-ink sm:mt-5 sm:text-4xl lg:text-5xl">
               Privasi adalah Hal yang
               <span className="block text-primary">Penting bagi Kami.</span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-ink-muted sm:mt-5 sm:text-base">
               Kami ingin kamu merasa aman ketika belajar, mengenali emosi,
               dan membangun kebiasaan positif bersama MOODMAP.
               Kenali bagaimana informasi pengguna perlu dikelola dan dilindungi.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-ink-muted">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[10px] text-ink-muted sm:mt-6 sm:gap-3 sm:text-xs">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays size={14} />
+                <CalendarDays size={13} />
                 Dokumen demonstrasi
               </span>
               <span className="hidden sm:inline">•</span>
               <span>Versi konsep kebijakan privasi</span>
             </div>
+
           </div>
         </div>
       </section>
 
       {/* DEMO NOTICE */}
-      <section className="px-5">
-        <div className="mx-auto flex max-w-5xl items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <Info size={21} className="mt-0.5 shrink-0 text-amber-700" />
+      <section className="px-4 sm:px-5">
+        <div className="mx-auto flex max-w-5xl items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:gap-3 sm:p-5">
+          <Info size={19} className="mt-0.5 shrink-0 text-amber-700 sm:h-[21px] sm:w-[21px]" />
 
           <div>
-            <h2 className="text-sm font-bold text-amber-900">
+            <h2 className="text-xs font-bold text-amber-900 sm:text-sm">
               Kebijakan Privasi dalam Tahap Demonstrasi
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-amber-900/80">
+            <p className="mt-1 text-xs leading-relaxed text-amber-900/80 sm:text-sm">
               Halaman ini merupakan rancangan kebijakan untuk keperluan
               demonstrasi MOODMAP. Ketentuan final, mekanisme persetujuan,
               pengelolaan hak pengguna, dan implementasi perlindungan data
@@ -186,82 +193,91 @@ export default function PrivacyPage() {
       </section>
 
       {/* PRINCIPLES */}
-      <section className="px-5 py-12">
-        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-border bg-white p-5 text-center shadow-soft">
-            <Eye className="mx-auto text-primary" size={27} />
-            <h3 className="mt-3 font-display font-bold text-ink">
+      <section className="px-4 py-7 sm:px-5 sm:py-12">
+        <div className="mx-auto grid max-w-5xl grid-cols-3 gap-2.5 sm:gap-4">
+
+          <div className="rounded-xl border border-border bg-white p-3 text-center shadow-soft sm:rounded-2xl sm:p-5">
+            <Eye className="mx-auto text-primary" size={23} />
+            <h3 className="mt-2 text-xs font-bold text-ink sm:mt-3 sm:text-base">
               Transparansi
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-1.5 text-[10px] leading-relaxed text-ink-muted sm:mt-2 sm:text-xs">
               Pengguna perlu mengetahui bagaimana informasi dikelola.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-white p-5 text-center shadow-soft">
-            <LockKeyhole className="mx-auto text-primary" size={27} />
-            <h3 className="mt-3 font-display font-bold text-ink">
+          <div className="rounded-xl border border-border bg-white p-3 text-center shadow-soft sm:rounded-2xl sm:p-5">
+            <LockKeyhole className="mx-auto text-primary" size={23} />
+            <h3 className="mt-2 text-xs font-bold text-ink sm:mt-3 sm:text-base">
               Perlindungan
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-1.5 text-[10px] leading-relaxed text-ink-muted sm:mt-2 sm:text-xs">
               Informasi pribadi perlu dijaga dan dibatasi aksesnya.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-white p-5 text-center shadow-soft">
-            <HeartHandshake className="mx-auto text-primary" size={27} />
-            <h3 className="mt-3 font-display font-bold text-ink">
+          <div className="rounded-xl border border-border bg-white p-3 text-center shadow-soft sm:rounded-2xl sm:p-5">
+            <HeartHandshake className="mx-auto text-primary" size={23} />
+            <h3 className="mt-2 text-xs font-bold text-ink sm:mt-3 sm:text-base">
               Kepedulian
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-1.5 text-[10px] leading-relaxed text-ink-muted sm:mt-2 sm:text-xs">
               Privasi dan kenyamanan pengguna harus dihormati.
             </p>
           </div>
+
         </div>
       </section>
 
       {/* CONTENT */}
-      <section className="px-5 pb-16">
+      <section className="px-4 pb-10 sm:px-5 sm:pb-16">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-7">
-            <span className="text-xs font-bold tracking-widest text-primary">
+
+          <div className="mb-5 sm:mb-7">
+            <span className="text-[10px] font-bold tracking-widest text-primary sm:text-xs">
               KEBIJAKAN PRIVASI
             </span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+
+            <h2 className="mt-2 font-display text-xl font-bold text-ink sm:text-3xl">
               Memahami Pengelolaan Informasi
             </h2>
-            <p className="mt-2 text-sm text-ink-muted">
+
+            <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
               Berikut prinsip dan ketentuan yang menjadi dasar pengembangan
               perlindungan privasi di MOODMAP.
             </p>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-3 sm:space-y-5">
             {privacySections.map((section) => (
               <SectionCard key={section.id} section={section} />
             ))}
           </div>
+
         </div>
       </section>
 
       {/* CLOSING */}
-      <section className="px-5 pb-16">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-primary px-6 py-10 text-center text-white sm:px-12 sm:py-14">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-            <ShieldCheck size={30} />
+      <section className="px-4 pb-10 sm:px-5 sm:pb-16">
+        <div className="mx-auto max-w-5xl rounded-2xl bg-primary px-5 py-7 text-center text-white sm:rounded-3xl sm:px-12 sm:py-14">
+
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 sm:h-14 sm:w-14 sm:rounded-2xl">
+            <ShieldCheck size={25} />
           </div>
 
-          <h2 className="mt-5 font-display text-2xl font-bold sm:text-3xl">
+          <h2 className="mt-4 font-display text-xl font-bold sm:mt-5 sm:text-3xl">
             Ruang Aman untuk Mengenali Diri
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
+          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-white/85 sm:mt-3 sm:text-sm">
             Perjalanan memahami diri seharusnya dimulai dari rasa aman,
             nyaman, dan saling menghargai. Itulah prinsip yang ingin
             dibangun bersama MOODMAP.
           </p>
+
         </div>
       </section>
+
     </div>
   )
 }

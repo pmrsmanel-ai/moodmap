@@ -156,7 +156,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-8">
+    <div className="mx-auto w-full max-w-6xl space-y-4 sm:space-y-5 px-3 pb-6 sm:space-y-6 sm:px-0 sm:pb-8">
 
       <PageHero
         eyebrow="My Account"
@@ -166,15 +166,15 @@ export default function ProfilePage() {
         meta={<span>Pengaturan akun · Informasi pengguna</span>}
       />
 
-      <div className="mx-auto w-full max-w-3xl rounded-card border border-border bg-white p-5 shadow-soft sm:p-7">
+      <div className="mx-auto w-full max-w-3xl rounded-2xl border border-border bg-white p-4 shadow-soft sm:rounded-card sm:p-7">
 
-        <div className="mb-7 flex items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+        <div className="mb-5 flex items-center gap-3 sm:mb-7 sm:gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary sm:h-16 sm:w-16">
             <UserRound size={30} />
           </div>
 
           <div className="min-w-0">
-            <h2 className="truncate font-display text-lg font-bold text-ink">
+            <h2 className="truncate break-words font-display text-base font-bold text-ink sm:text-lg">
               {form.full_name || 'Pengguna MOODMAP'}
             </h2>
 
@@ -189,7 +189,7 @@ export default function ProfilePage() {
         </div>
 
         {message && (
-          <div className={`mb-5 flex items-start gap-2 rounded-xl p-3 text-sm ${
+          <div className={`mb-4 flex items-start gap-2 rounded-xl p-3 text-xs sm:mb-5 sm:text-sm ${
             message.type === 'success'
               ? 'bg-success-soft text-green-700'
               : 'bg-danger-soft text-red-600'
@@ -202,10 +202,10 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <form onSubmit={handleSave} className="space-y-5">
+        <form onSubmit={handleSave} className="space-y-4 sm:space-y-5">
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-ink">
+            <label className="mb-1.5 block text-xs font-semibold text-ink sm:mb-2 sm:text-sm">
               Nama Lengkap
             </label>
 
@@ -218,13 +218,13 @@ export default function ProfilePage() {
                 onChange={handleChange}
                 placeholder="Masukkan nama lengkap"
                 required
-                className="w-full rounded-xl border border-border bg-background py-3.5 pl-12 pr-4 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+                className="w-full min-w-0 rounded-xl border border-border bg-background py-3 pl-11 pr-3 text-sm sm:py-3.5 sm:pl-12 sm:pr-4 text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-ink">
+            <label className="mb-1.5 block text-xs font-semibold text-ink sm:mb-2 sm:text-sm">
               Username
             </label>
 
@@ -233,12 +233,12 @@ export default function ProfilePage() {
               value={form.username}
               onChange={handleChange}
               placeholder="Contoh: moodmap_user"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+              className="w-full min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm sm:px-4 sm:py-3.5 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-ink">
+            <label className="mb-1.5 block text-xs font-semibold text-ink sm:mb-2 sm:text-sm">
               Email
             </label>
 
@@ -248,7 +248,7 @@ export default function ProfilePage() {
               <input
                 value={user?.email ?? ''}
                 disabled
-                className="w-full cursor-not-allowed rounded-xl border border-border bg-gray-100 py-3.5 pl-12 pr-4 text-sm text-ink-muted"
+                className="w-full min-w-0 cursor-not-allowed rounded-xl border border-border bg-gray-100 py-3 pl-11 pr-3 text-sm sm:py-3.5 sm:pl-12 sm:pr-4 text-ink-muted"
               />
             </div>
 
@@ -258,7 +258,7 @@ export default function ProfilePage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-ink">
+            <label className="mb-1.5 block text-xs font-semibold text-ink sm:mb-2 sm:text-sm">
               Jenjang Pendidikan
             </label>
 
@@ -283,7 +283,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold sm:py-3.5 sm:text-base text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving
               ? <LoaderCircle size={19} className="animate-spin" />
@@ -295,10 +295,10 @@ export default function ProfilePage() {
         </form>
       </div>
 
-      <div className="rounded-card border border-danger/20 bg-white p-5">
+      <div className="rounded-2xl border border-danger/20 bg-white p-4 sm:rounded-card sm:p-5">
         <h3 className="font-bold text-ink">Keluar dari Akun</h3>
 
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
           Akhiri sesi penggunaan MOODMAP pada perangkat ini.
         </p>
 
@@ -306,7 +306,7 @@ export default function ProfilePage() {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-danger/30 py-3 text-sm font-semibold text-danger transition hover:bg-danger-soft disabled:opacity-60"
+          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-danger/30 py-3 text-sm font-semibold text-danger transition hover:bg-danger-soft disabled:opacity-60"
         >
           {loggingOut
             ? <LoaderCircle size={18} className="animate-spin" />

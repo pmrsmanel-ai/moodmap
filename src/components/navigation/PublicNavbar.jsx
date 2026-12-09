@@ -14,27 +14,30 @@ export default function PublicNavbar() {
     { label: 'Privasi', path: '/privacy' },
   ]
 
+  const closeMenu = () => setMenuOpen(false)
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur-lg">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-lg">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-5 lg:px-8">
 
         {/* BRAND LOGO */}
         <Link
           to="/"
+          onClick={closeMenu}
           className="flex shrink-0 items-center gap-2.5"
           aria-label="MOODMAP Beranda"
         >
           <img
             src={LOGO_URL}
             alt="MOODMAP Logo"
-            className="h-11 w-11 shrink-0 object-contain"
+            className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
           />
 
           <div>
-            <h1 className="font-display text-xl font-bold text-ink">
+            <h1 className="font-display text-lg font-bold leading-tight text-ink sm:text-xl">
               MOODMAP
             </h1>
-            <p className="text-[10px] text-ink-muted">
+            <p className="text-[9px] leading-tight text-ink-muted sm:text-[10px]">
               Your Mental Wellness Journey
             </p>
           </div>
@@ -64,14 +67,14 @@ export default function PublicNavbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             to="/login"
-            className="rounded-button px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary-soft"
+            className="rounded-button px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary-soft"
           >
             Masuk
           </Link>
 
           <Link
             to="/register"
-            className="rounded-button bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-primary-dark"
+            className="rounded-button bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-primary-dark"
           >
             Mulai Sekarang
           </Link>
@@ -80,10 +83,11 @@ export default function PublicNavbar() {
         {/* MOBILE MENU BUTTON */}
         <button
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-lg p-2 text-ink md:hidden"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-primary-soft md:hidden"
           aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
@@ -91,20 +95,23 @@ export default function PublicNavbar() {
 
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <nav className="border-t border-border bg-white p-5 md:hidden">
-          <div className="flex flex-col gap-4">
+        <nav
+          id="mobile-navigation"
+          className="border-t border-border bg-white px-4 py-4 shadow-soft md:hidden"
+        >
+          <div className="flex flex-col gap-1">
 
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
                 className={({ isActive }) =>
-                  `text-sm font-medium ${
+                  `rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-primary'
-                      : 'text-ink-secondary'
+                      ? 'bg-primary-soft text-primary'
+                      : 'text-ink-secondary hover:bg-background hover:text-primary'
                   }`
                 }
               >
@@ -112,19 +119,20 @@ export default function PublicNavbar() {
               </NavLink>
             ))}
 
-            <div className="flex gap-3 pt-3">
+            {/* MOBILE AUTH BUTTONS */}
+            <div className="mt-3 flex gap-3 border-t border-border pt-4">
               <Link
                 to="/login"
-                onClick={() => setMenuOpen(false)}
-                className="flex-1 rounded-button border border-border py-3 text-center text-sm font-semibold"
+                onClick={closeMenu}
+                className="flex-1 rounded-button border border-border py-3 text-center text-sm font-semibold text-primary transition hover:bg-primary-soft"
               >
                 Masuk
               </Link>
 
               <Link
                 to="/register"
-                onClick={() => setMenuOpen(false)}
-                className="flex-1 rounded-button bg-primary py-3 text-center text-sm font-semibold text-white"
+                onClick={closeMenu}
+                className="flex-1 rounded-button bg-primary py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-dark"
               >
                 Daftar
               </Link>

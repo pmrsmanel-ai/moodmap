@@ -56,7 +56,11 @@ export default function BottomNavigation() {
 
       {/* MORE MENU */}
       {moreOpen && (
-        <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-3 z-50 w-56 rounded-2xl border border-border bg-white p-2 shadow-xl sm:right-5 lg:hidden">
+        <div
+          className="fixed bottom-[calc(64px+env(safe-area-inset-bottom)+0.5rem)] right-3 z-50 w-56 rounded-2xl border border-border bg-white p-2 shadow-xl sm:right-5 lg:hidden"
+          role="menu"
+          aria-label="Menu lainnya"
+        >
           <div className="flex items-center justify-between px-3 py-2">
             <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Menu lainnya
@@ -66,7 +70,7 @@ export default function BottomNavigation() {
               type="button"
               onClick={() => setMoreOpen(false)}
               aria-label="Tutup menu"
-              className="rounded-lg p-1 text-ink-muted hover:bg-background"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted transition hover:bg-background"
             >
               <X size={16} />
             </button>
@@ -79,9 +83,10 @@ export default function BottomNavigation() {
               <NavLink
                 key={item.path}
                 to={item.path}
+                role="menuitem"
                 onClick={() => setMoreOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                  `flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                     isActive
                       ? 'bg-primary-soft text-primary'
                       : 'text-ink-secondary hover:bg-background'
@@ -101,7 +106,7 @@ export default function BottomNavigation() {
         aria-label="Navigasi utama"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(30,25,70,0.06)] backdrop-blur-xl lg:hidden"
       >
-        <div className="mx-auto grid h-[66px] max-w-lg grid-cols-6">
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-6">
 
           {/* MAIN MENU */}
           {mainNavigation.map((item) => {
@@ -113,7 +118,7 @@ export default function BottomNavigation() {
                 to={item.path}
                 end={item.path === '/dashboard'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 transition ${
+                  `flex min-w-0 flex-col items-center justify-center gap-1 transition ${
                     isActive
                       ? 'text-primary'
                       : 'text-ink-muted hover:text-primary'
@@ -134,7 +139,7 @@ export default function BottomNavigation() {
                     </span>
 
                     <span
-                      className={`text-[9px] ${
+                      className={`whitespace-nowrap text-[9px] ${
                         isActive ? 'font-bold' : 'font-medium'
                       }`}
                     >
@@ -151,23 +156,28 @@ export default function BottomNavigation() {
             type="button"
             onClick={() => setMoreOpen((value) => !value)}
             aria-expanded={moreOpen}
+            aria-haspopup="true"
             aria-label="Menu lainnya"
-            className={`flex flex-col items-center justify-center gap-1 transition ${
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 transition ${
               moreActive || moreOpen
                 ? 'text-primary'
                 : 'text-ink-muted hover:text-primary'
             }`}
           >
             <span
-              className={`flex h-8 w-10 items-center justify-center rounded-2xl ${
+              className={`flex h-8 w-10 items-center justify-center rounded-2xl transition ${
                 moreActive || moreOpen ? 'bg-primary-soft' : ''
               }`}
             >
-              <MoreHorizontal size={22} />
+              {moreOpen ? (
+                <X size={21} />
+              ) : (
+                <MoreHorizontal size={22} />
+              )}
             </span>
 
             <span
-              className={`text-[9px] ${
+              className={`whitespace-nowrap text-[9px] ${
                 moreActive || moreOpen
                   ? 'font-bold'
                   : 'font-medium'
@@ -176,6 +186,7 @@ export default function BottomNavigation() {
               Lainnya
             </span>
           </button>
+
         </div>
       </nav>
     </>

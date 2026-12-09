@@ -65,7 +65,7 @@ function BadgeCard({ achievement, unlocked }) {
 
   return (
     <article
-      className={`relative rounded-2xl border p-5 transition ${
+      className={`relative min-w-0 rounded-2xl border p-3 transition sm:p-5 ${
         unlocked
           ? 'border-primary/20 bg-white shadow-sm'
           : 'border-line bg-background/70'
@@ -73,13 +73,13 @@ function BadgeCard({ achievement, unlocked }) {
     >
       <div className="flex items-start justify-between gap-3">
         <span
-          className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl ${
             unlocked
               ? 'bg-primary/10 text-primary'
               : 'bg-gray-200/70 text-gray-400'
           }`}
         >
-          <Icon size={27} />
+          <Icon size={23} className="sm:hidden" /><Icon size={27} className="hidden sm:block" />
         </span>
 
         {unlocked ? (
@@ -93,15 +93,15 @@ function BadgeCard({ achievement, unlocked }) {
         )}
       </div>
 
-      <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-primary">
+      <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-primary sm:mt-4 sm:text-[11px]">
         {CATEGORY_LABELS[achievement.category] || 'Pencapaian'}
       </p>
-      <h3 className="mt-1 font-bold text-ink">{achievement.name}</h3>
-      <p className="mt-1 min-h-10 text-sm leading-relaxed text-ink-muted">
+      <h3 className="mt-1 break-words text-sm font-bold text-ink sm:text-base">{achievement.name}</h3>
+      <p className="mt-1 min-h-10 text-xs leading-relaxed text-ink-muted sm:text-sm">
         {achievement.description}
       </p>
 
-      <div className="mt-4 border-t border-line pt-3">
+      <div className="mt-3 border-t border-line pt-2.5 sm:mt-4 sm:pt-3">
         <p className="text-xs text-ink-muted">
           {unlocked
             ? `Diperoleh ${formatDate(unlocked.unlocked_at)}`
@@ -194,7 +194,7 @@ export default function RewardsPage() {
 
   if (loading || gamificationLoading) {
     return (
-      <main className="mx-auto max-w-6xl py-16 text-center">
+      <main className="mx-auto w-full max-w-6xl px-3 py-12 text-center sm:px-0 sm:py-16">
         <RefreshCw className="mx-auto animate-spin text-primary" size={28} />
         <p className="mt-3 text-sm text-ink-muted">Memuat koleksi pencapaian...</p>
       </main>
@@ -202,7 +202,7 @@ export default function RewardsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-7 pb-10">
+    <main className="mx-auto w-full max-w-6xl space-y-5 px-3 pb-6 sm:space-y-7 sm:px-0 sm:pb-10">
       <PageHero
         eyebrow="Your Achievements"
         title="MOODY Rewards"
@@ -220,7 +220,7 @@ export default function RewardsPage() {
           type="button"
           onClick={() => loadRewards({ showRefresh: true })}
           disabled={refreshing}
-          className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-background disabled:opacity-60"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-xs sm:px-4 sm:text-sm font-semibold text-ink transition hover:bg-background disabled:opacity-60"
         >
           <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} />
           Perbarui
@@ -228,25 +228,25 @@ export default function RewardsPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs sm:p-4 sm:text-sm text-rose-700">
           {error}
         </div>
       )}
 
       {notice && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
+        <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs sm:items-center sm:p-4 sm:text-sm font-medium text-emerald-800">
           <Sparkles size={18} /> {notice}
         </div>
       )}
 
-      <section className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Progress koleksi</p>
-            <p className="mt-1 text-lg font-bold text-ink">{unlockedCount} / {totalCount} badge</p>
+            <p className="mt-1 text-base font-bold text-ink sm:text-lg">{unlockedCount} / {totalCount} badge</p>
             <p className="mt-1 text-sm text-ink-muted">Total perjalananmu: {Number(totalXP || 0).toLocaleString('id-ID')} XP</p>
           </div>
-          <span className="text-2xl font-extrabold text-primary">{Math.round(percent)}%</span>
+          <span className="text-xl font-extrabold text-primary sm:text-2xl">{Math.round(percent)}%</span>
         </div>
         <div className="mt-4 h-3 overflow-hidden rounded-full bg-primary/10">
           <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percent}%` }} />
@@ -255,9 +255,9 @@ export default function RewardsPage() {
 
       {achievements.length > 0 ? (
         <section>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2 sm:mb-4 sm:items-end">
             <div>
-              <h2 className="text-lg font-bold text-ink">Koleksi badge</h2>
+              <h2 className="text-base font-bold text-ink sm:text-lg">Koleksi badge</h2>
               <p className="mt-1 text-sm text-ink-muted">
                 Badge terbuka tersimpan di akunmu.
               </p>
@@ -267,7 +267,7 @@ export default function RewardsPage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {achievements.map((achievement) => (
               <BadgeCard
                 key={achievement.id}
@@ -279,7 +279,7 @@ export default function RewardsPage() {
         </section>
       ) : (
         !error && (
-          <div className="rounded-2xl border border-line bg-white p-10 text-center">
+          <div className="rounded-2xl border border-line bg-white p-6 text-center sm:p-10">
             <Award className="mx-auto text-primary" size={30} />
             <p className="mt-3 font-semibold text-ink">Belum ada badge aktif</p>
             <p className="mt-1 text-sm text-ink-muted">

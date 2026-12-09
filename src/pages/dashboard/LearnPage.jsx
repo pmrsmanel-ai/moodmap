@@ -730,7 +730,7 @@ export default function LearnPage() {
     const Icon = material.icon
 
     return (
-      <article className="mx-auto max-w-3xl space-y-6 pb-10">
+      <article className="mx-auto w-full max-w-3xl space-y-4 pb-6 sm:space-y-6 sm:pb-10">
 
         {/* BACK BUTTON */}
         <Link
@@ -742,11 +742,11 @@ export default function LearnPage() {
         </Link>
 
         {/* MATERIAL HERO */}
-        <div className="relative overflow-hidden rounded-card bg-primary p-6 text-white sm:p-9">
+        <div className="relative overflow-hidden rounded-2xl bg-primary p-4 text-white sm:rounded-card sm:p-9">
 
           <div className="relative z-10">
 
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20">
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 sm:mb-5 sm:h-14 sm:w-14 sm:rounded-2xl">
               <Icon size={28} />
             </div>
 
@@ -754,7 +754,7 @@ export default function LearnPage() {
               {material.category}
             </span>
 
-            <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
+            <h1 className="mt-2 font-display text-xl font-bold leading-tight sm:mt-3 sm:text-3xl">
               {material.title}
             </h1>
 
@@ -795,7 +795,7 @@ export default function LearnPage() {
         />
 
         {/* LEARNING CONTENT */}
-        <div className="space-y-5 rounded-card border border-border bg-white p-5 sm:p-8">
+        <div className="space-y-4 rounded-2xl border border-border bg-white p-4 sm:space-y-5 sm:rounded-card sm:p-8">
 
           <div className="flex items-center gap-2 border-b border-border pb-4">
             <BookOpen size={21} className="text-primary" />
@@ -807,7 +807,7 @@ export default function LearnPage() {
           {material.sections.map((section, index) => (
             <section key={section.heading}>
 
-              <h3 className="font-display text-lg font-bold text-ink">
+              <h3 className="font-display text-base font-bold leading-snug text-ink sm:text-lg">
                 {index + 1}. {section.heading}
               </h3>
 
@@ -821,7 +821,7 @@ export default function LearnPage() {
         </div>
 
         {/* PRACTICAL TIPS */}
-        <div className="rounded-card border border-primary/10 bg-primary-soft p-5 sm:p-7">
+        <div className="rounded-2xl border border-primary/10 bg-primary-soft p-4 sm:rounded-card sm:p-7">
 
           <div className="flex items-center gap-2 text-primary">
             <Lightbulb size={21} />
@@ -854,7 +854,7 @@ export default function LearnPage() {
         </div>
 
         {/* SUMMARY */}
-        <div className="rounded-card border border-border bg-white p-5">
+        <div className="rounded-2xl border border-border bg-white p-4 sm:rounded-card sm:p-5">
 
           <div className="flex items-center gap-2">
             <Sparkles size={20} className="text-primary" />
@@ -871,7 +871,7 @@ export default function LearnPage() {
         </div>
 
         {/* COMPLETE MATERIAL & CLAIM XP */}
-        <section className="rounded-card border border-primary/15 bg-white p-5 shadow-soft sm:p-6">
+        <section className="rounded-2xl border border-primary/15 bg-white p-4 shadow-soft sm:rounded-card sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -892,7 +892,7 @@ export default function LearnPage() {
               type="button"
               onClick={() => handleCompleteMaterial(material)}
               disabled={claimingSlug === material.slug || isMaterialClaimed(material.slug)}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-soft transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-soft transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {claimingSlug === material.slug ? (
                 <>
@@ -959,7 +959,7 @@ export default function LearnPage() {
   // ====================================================
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 pb-10">
+    <div className="mx-auto w-full max-w-6xl space-y-5 pb-5 sm:space-y-7 sm:pb-8">
 
       <PageHero
         eyebrow="MOODY Learn"
@@ -1007,7 +1007,7 @@ export default function LearnPage() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Cari materi pembelajaran..."
-            className="w-full rounded-xl border border-border bg-white py-3.5 pl-12 pr-11 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+            className="w-full rounded-xl border border-border bg-white py-3 pl-11 pr-10 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 sm:py-3.5"
           />
 
           {search && (
@@ -1034,7 +1034,7 @@ export default function LearnPage() {
           </h3>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex snap-x gap-2 overflow-x-auto overscroll-x-contain pb-2">
 
           {categories.map((item) => (
             <button
@@ -1042,7 +1042,7 @@ export default function LearnPage() {
               type="button"
               onClick={() => setCategory(item)}
               aria-pressed={category === item}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
+              className={`shrink-0 snap-start rounded-full px-3.5 py-2 text-[11px] font-semibold transition sm:px-4 sm:text-xs ${
                 category === item
                   ? 'bg-primary text-white shadow-elevated'
                   : 'border border-border bg-white text-ink-secondary hover:border-primary hover:text-primary'
@@ -1103,7 +1103,7 @@ export default function LearnPage() {
 
         ) : (
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
 
             {filteredMaterials.map((item) => {
               const Icon = item.icon
@@ -1112,7 +1112,7 @@ export default function LearnPage() {
                 <Link
                   key={item.id}
                   to={`/learn/${item.slug}`}
-                  className="group rounded-card border border-border bg-white p-5 shadow-soft transition hover:-translate-y-1 hover:shadow-card"
+                  className="group min-w-0 rounded-2xl border border-border bg-white p-4 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-card sm:rounded-card sm:p-5"
                 >
 
                   <div className="flex items-start justify-between">
@@ -1129,15 +1129,15 @@ export default function LearnPage() {
 
                   </div>
 
-                  <p className="mt-5 text-xs font-semibold text-primary">
+                  <p className="mt-4 text-[11px] font-semibold text-primary sm:mt-5 sm:text-xs">
                     {item.category}
                   </p>
 
-                  <h3 className="mt-2 font-display font-bold text-ink transition group-hover:text-primary">
+                  <h3 className="mt-1.5 font-display text-sm font-bold leading-snug text-ink transition group-hover:text-primary sm:mt-2 sm:text-base">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 min-h-10 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2 min-h-10 text-xs leading-relaxed text-ink-muted sm:text-sm">
                     {item.description}
                   </p>
 
@@ -1179,7 +1179,7 @@ export default function LearnPage() {
       </section>
 
       {/* SAFE LEARNING */}
-      <section className="rounded-card border border-primary/10 bg-primary-soft p-5">
+      <section className="rounded-2xl border border-primary/10 bg-primary-soft p-4 sm:rounded-card sm:p-5">
 
         <div className="flex items-start gap-3">
 

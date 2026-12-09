@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, BookOpen, Building2, CalendarDays,
   Check, ChevronDown, ChevronLeft, ChevronRight, Copy, GraduationCap,
@@ -20,7 +20,7 @@ const DEMO_PSYCHOLOGISTS = [
     specialties: ['Kesehatan Mental Remaja', 'Manajemen Stres', 'Pengembangan Diri'],
     services: ['Pengenalan emosi', 'Edukasi pengelolaan stres', 'Konseling (simulasi)'],
     consultationMethods: ['Online', 'Tatap muka (simulasi)'],
-    schedule: [{ day: 'Senin–Rabu', time: '09.00–12.00 (simulasi)' }],
+    schedule: [{ day: 'Seninâ€“Rabu', time: '09.00â€“12.00 (simulasi)' }],
     priceLabel: 'Informasi biaya simulasi', whatsapp: '',
     isDemo: true, isVerified: false, isPublished: false, contactEnabled: false,
   },
@@ -33,7 +33,7 @@ const DEMO_PSYCHOLOGISTS = [
     specialties: ['Kecemasan', 'Regulasi Emosi', 'Konseling Remaja'],
     services: ['Edukasi kesehatan mental', 'Keterampilan regulasi emosi'],
     consultationMethods: ['Online'],
-    schedule: [{ day: 'Selasa–Kamis', time: '10.00–14.00 (simulasi)' }],
+    schedule: [{ day: 'Selasaâ€“Kamis', time: '10.00â€“14.00 (simulasi)' }],
     priceLabel: 'Informasi biaya simulasi', whatsapp: '',
     isDemo: true, isVerified: false, isPublished: false, contactEnabled: false,
   },
@@ -46,7 +46,7 @@ const DEMO_PSYCHOLOGISTS = [
     specialties: ['Kepercayaan Diri', 'Relasi Sosial', 'Self-awareness'],
     services: ['Edukasi pengembangan diri', 'Pendampingan (simulasi)'],
     consultationMethods: ['Online', 'Tatap muka (simulasi)'],
-    schedule: [{ day: 'Senin–Kamis', time: '09.00–12.00 (simulasi)' }],
+    schedule: [{ day: 'Seninâ€“Kamis', time: '09.00â€“12.00 (simulasi)' }],
     priceLabel: 'Informasi biaya simulasi', whatsapp: '',
     isDemo: true, isVerified: false, isPublished: false, contactEnabled: false,
   },
@@ -59,7 +59,7 @@ const DEMO_PSYCHOLOGISTS = [
     specialties: ['Keluarga', 'Manajemen Stres', 'Kesejahteraan Remaja'],
     services: ['Edukasi komunikasi keluarga', 'Strategi mengelola stres'],
     consultationMethods: ['Online'],
-    schedule: [{ day: 'Rabu–Sabtu', time: '13.00–16.00 (simulasi)' }],
+    schedule: [{ day: 'Rabuâ€“Sabtu', time: '13.00â€“16.00 (simulasi)' }],
     priceLabel: 'Informasi biaya simulasi', whatsapp: '',
     isDemo: true, isVerified: false, isPublished: false, contactEnabled: false,
   },
@@ -72,7 +72,7 @@ const DEMO_PSYCHOLOGISTS = [
     specialties: ['Adaptasi Sekolah', 'Motivasi Belajar', 'Pengembangan Diri'],
     services: ['Edukasi adaptasi sekolah', 'Strategi belajar sehat'],
     consultationMethods: ['Online', 'Tatap muka (simulasi)'],
-    schedule: [{ day: 'Senin–Jumat', time: '08.00–11.00 (simulasi)' }],
+    schedule: [{ day: 'Seninâ€“Jumat', time: '08.00â€“11.00 (simulasi)' }],
     priceLabel: 'Informasi biaya simulasi', whatsapp: '',
     isDemo: true, isVerified: false, isPublished: false, contactEnabled: false,
   },
@@ -127,25 +127,25 @@ function PsychologistDetail({ person, onBack }) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-10">
+    <div className="mx-auto w-full max-w-5xl space-y-4 px-3 pb-6 sm:space-y-6 sm:px-0 sm:pb-10">
       <button onClick={onBack} className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
         <ArrowLeft size={17} /> Kembali ke daftar psikolog
       </button>
 
-      <section className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8">
+      <section className="rounded-2xl border border-line bg-white p-4 shadow-sm sm:rounded-3xl sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-primary/10 text-2xl font-bold text-primary">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl sm:h-24 sm:w-24 sm:rounded-3xl bg-primary/10 text-2xl font-bold text-primary">
             {person.photo
               ? <img src={person.photo} alt={`Foto ${person.name}`} className="h-full w-full object-cover" />
               : (person.initials || person.name?.slice(0, 2) || 'PS')}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-ink">{person.name}</h1>
+              <h1 className="break-words break-words text-lg font-bold text-ink sm:text-xl sm:text-2xl">{person.name}</h1>
               {person.isDemo && <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700"><Info size={14}/> Profil Simulasi</span>}
             </div>
             <p className="mt-1 text-ink-muted">{person.title}</p>
-            <div className="mt-3 flex flex-wrap gap-4 text-sm text-ink-muted">
+            <div className="mt-3 flex flex-col gap-2 text-xs text-ink-muted sm:flex-row sm:flex-wrap sm:gap-4 sm:text-sm">
               <span className="inline-flex items-center gap-1"><MapPin size={15}/>{person.location || 'Lokasi belum tersedia'}</span>
               <span className="inline-flex items-center gap-1"><GraduationCap size={15}/>{person.experience || 'Pengalaman belum tersedia'}</span>
             </div>
@@ -153,14 +153,14 @@ function PsychologistDetail({ person, onBack }) {
         </div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-5">
         <div className="space-y-5">
-          <section className="rounded-2xl border border-line bg-white p-5">
+          <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
             <h2 className="mb-3 flex items-center gap-2 font-bold text-ink"><Heart size={18} className="text-primary"/> Tentang Psikolog</h2>
             <p className="text-sm leading-7 text-ink-muted">{person.description || 'Belum ada deskripsi profil.'}</p>
           </section>
 
-          <section className="rounded-2xl border border-line bg-white p-5">
+          <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
             <h2 className="mb-3 flex items-center gap-2 font-bold text-ink"><ShieldCheck size={18} className="text-primary"/> Bidang Keahlian</h2>
             <div className="flex flex-wrap gap-2">
               {(person.specialties || []).length
@@ -169,7 +169,7 @@ function PsychologistDetail({ person, onBack }) {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-line bg-white p-5">
+          <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
             <h2 className="mb-4 flex items-center gap-2 font-bold text-ink"><GraduationCap size={18} className="text-primary"/> Pendidikan dan Pengalaman</h2>
             <div className="space-y-3 text-sm">
               <div><p className="text-xs text-ink-muted">Pendidikan</p><p className="font-medium text-ink">{person.education || 'Belum tersedia'}</p></div>
@@ -177,7 +177,7 @@ function PsychologistDetail({ person, onBack }) {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-line bg-white p-5">
+          <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
             <h2 className="mb-3 flex items-center gap-2 font-bold text-ink"><Heart size={18} className="text-primary"/> Layanan Konsultasi</h2>
             <ul className="space-y-2 text-sm text-ink-muted">
               {(person.services || []).length
@@ -191,14 +191,14 @@ function PsychologistDetail({ person, onBack }) {
         </div>
 
         <aside className="space-y-5">
-          <section className="h-fit rounded-2xl border border-line bg-white p-5">
+          <section className="h-fit rounded-2xl border border-line bg-white p-4 sm:p-5">
             <p className="text-[11px] font-bold tracking-wider text-primary">BIAYA KONSULTASI</p>
-            <p className="mt-2 text-xl font-bold text-ink">{person.priceLabel || 'Hubungi penyedia layanan'}</p>
+            <p className="mt-2 break-words text-lg font-bold text-ink sm:text-xl">{person.priceLabel || 'Hubungi penyedia layanan'}</p>
             <div className="my-5 border-t border-line"/>
             <h3 className="mb-3 flex items-center gap-2 font-bold text-ink"><CalendarDays size={17}/> Jadwal Layanan</h3>
             <div className="space-y-2 text-sm">
               {(person.schedule || []).length
-                ? person.schedule.map((item, index) => <div key={`${item.day}-${index}`} className="flex justify-between gap-3"><span className="text-ink-muted">{item.day}</span><strong className="text-ink">{item.time}</strong></div>)
+                ? person.schedule.map((item, index) => <div key={`${item.day}-${index}`} className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3"><span className="text-ink-muted">{item.day}</span><strong className="text-ink">{item.time}</strong></div>)
                 : <p className="text-ink-muted">Jadwal belum tersedia.</p>}
             </div>
             <div className="my-5 border-t border-line"/>
@@ -264,14 +264,14 @@ export default function KonsulPage() {
   if (support) {
     const Icon = support.icon
     return (
-      <div className="mx-auto max-w-3xl space-y-5 pb-10">
+      <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-6 sm:space-y-5 sm:px-0 sm:pb-10">
         <button onClick={() => setSupport(null)} className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={17}/> Kembali ke MOODY Konsul</button>
-        <div className="rounded-3xl border border-line bg-white p-7">
+        <div className="rounded-2xl border border-line bg-white p-4 sm:rounded-3xl sm:p-7">
           <span className="mb-4 inline-flex rounded-2xl bg-primary/10 p-4 text-primary"><Icon size={28}/></span>
           <p className="text-xs font-bold tracking-widest text-primary">DUKUNGAN TERDEKAT</p>
-          <h1 className="mt-2 text-2xl font-bold text-ink">{support.title}</h1>
+          <h1 className="mt-2 break-words break-words text-lg font-bold text-ink sm:text-xl sm:text-2xl">{support.title}</h1>
           <p className="mt-3 leading-7 text-ink-muted">{support.detail}</p>
-          <div className="mt-6 rounded-2xl bg-background p-5">
+          <div className="mt-5 rounded-xl bg-background p-4 sm:mt-6 sm:rounded-2xl sm:p-5">
             <p className="font-semibold text-ink">Contoh kalimat untuk memulai percakapan</p>
             <p className="mt-3 text-sm leading-6 text-ink-muted">{suggestedMessages[messageIndex]}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -288,16 +288,16 @@ export default function KonsulPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 pb-10">
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-3 pb-6 sm:space-y-8 sm:px-0 sm:pb-10">
       <PageHero
-        eyebrow="MOODY Konsul · Ruang Dukungan"
+        eyebrow="MOODY Konsul Â· Ruang Dukungan"
         title="Kamu tidak harus menghadapi semuanya sendiri."
         description="Jelajahi contoh direktori psikolog dan temukan informasi dukungan dari orang yang kamu percaya."
         image="moody-konsul.png"
-        meta={<span>Informasi dukungan · Direktori profesional</span>}
+        meta={<span>Informasi dukungan Â· Direktori profesional</span>}
       />
 
-      <section className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="note">
+      <section className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950 sm:rounded-2xl sm:p-4 sm:text-sm" role="note">
         <ShieldCheck className="mt-0.5 shrink-0" size={21}/>
         <div><strong>Butuh bantuan segera?</strong><p className="mt-1 leading-6">Jika kamu merasa tidak aman atau berada dalam bahaya, segera dekati orang dewasa tepercaya dan minta mereka menemanimu ke IGD atau fasilitas kesehatan terdekat. Jangan menunggu balasan aplikasi.</p></div>
       </section>
@@ -305,17 +305,17 @@ export default function KonsulPage() {
       <section className="space-y-5">
         <div>
           <p className="text-xs font-bold tracking-widest text-primary">TEMUKAN TENAGA PROFESIONAL</p>
-          <h2 className="mt-1 text-2xl font-bold text-ink">Cari Psikolog</h2>
+          <h2 className="mt-1 break-words break-words text-lg font-bold text-ink sm:text-xl sm:text-2xl">Cari Psikolog</h2>
           <p className="mt-1 text-sm text-ink-muted">Direktori ini menggunakan data psikolog fiktif khusus demonstrasi. Semua profil diberi label Profil Simulasi.</p>
         </div>
 
-        <label className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3">
+        <label className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-white px-3 py-3 sm:gap-3 sm:px-4">
           <Search size={18} className="text-ink-muted"/>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari nama, lokasi, atau spesialisasi..." className="w-full bg-transparent text-sm outline-none"/>
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari nama, lokasi, atau spesialisasi..." className="w-full min-w-0 bg-transparent text-sm outline-none"/>
           {query && <button onClick={() => setQuery('')} aria-label="Hapus pencarian"><X size={16}/></button>}
         </label>
 
-        <div className="relative z-20 max-w-xl">
+        <div className="relative z-20 w-full max-w-xl">
           <div className="mb-2 flex items-center justify-between gap-3">
             <label className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Filter kategori
@@ -330,7 +330,7 @@ export default function KonsulPage() {
             onClick={() => setShowSpecialties((open) => !open)}
             aria-expanded={showSpecialties}
             aria-haspopup="listbox"
-            className={`flex w-full items-center gap-3 rounded-xl border bg-white px-4 py-3 text-left text-sm shadow-sm transition hover:border-primary/40 ${
+            className={`flex w-full min-w-0 items-center gap-2 rounded-xl border bg-white px-3 py-3 text-left text-sm sm:gap-3 sm:px-4 shadow-sm transition hover:border-primary/40 ${
               showSpecialties || specialty !== 'Semua'
                 ? 'border-primary/40 ring-2 ring-primary/10'
                 : 'border-line'
@@ -374,7 +374,7 @@ export default function KonsulPage() {
             <div
               role="listbox"
               aria-label="Pilih kategori psikolog"
-              className="absolute left-0 right-0 top-full mt-2 max-h-64 overflow-y-auto rounded-2xl border border-line bg-white p-2 shadow-xl"
+              className="absolute left-0 right-0 top-full mt-2 max-h-64 overflow-y-auto rounded-xl sm:rounded-2xl border border-line bg-white p-2 shadow-xl"
             >
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {specialties.map((item) => {
@@ -407,11 +407,11 @@ export default function KonsulPage() {
         </div>
 
         {filtered.length ? (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
             {filtered.map((person) => (
-              <article key={person.id} className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+              <article key={person.id} className="rounded-2xl border border-line bg-white p-4 sm:p-5 shadow-sm">
                 <div className="flex gap-4">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-primary/10 font-bold text-primary">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl sm:h-16 sm:w-16 sm:rounded-2xl bg-primary/10 font-bold text-primary">
                     {person.photo ? <img src={person.photo} alt={person.name} className="h-full w-full object-cover"/> : (person.initials || person.name.slice(0,2))}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -421,12 +421,12 @@ export default function KonsulPage() {
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">{(person.specialties || []).slice(0,3).map((tag) => <span key={tag} className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] text-primary">{tag}</span>)}</div>
-                <button onClick={() => setSelected(person)} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/20 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5">Lihat profil psikolog <ArrowRight size={16}/></button>
+                <button onClick={() => setSelected(person)} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl sm:mt-5 border border-primary/20 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5">Lihat profil psikolog <ArrowRight size={16}/></button>
               </article>
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-line bg-white p-10 text-center">
+          <div className="rounded-2xl border border-line bg-white p-6 text-center sm:p-10">
             <Users size={32} className="mx-auto text-primary"/>
             <h3 className="mt-3 font-bold text-ink">Belum ada psikolog yang tersedia</h3>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-ink-muted">Profil yang ditampilkan merupakan data simulasi untuk presentasi MOODMAP, bukan daftar psikolog sungguhan.</p>
@@ -435,20 +435,21 @@ export default function KonsulPage() {
       </section>
 
       <section className="space-y-4">
-        <div><p className="text-xs font-bold tracking-widest text-primary">TIDAK HARUS SELALU KE PSIKOLOG</p><h2 className="mt-1 text-2xl font-bold text-ink">Dukungan Terdekat</h2><p className="mt-1 text-sm text-ink-muted">Kamu juga bisa mulai dari orang yang kamu percaya.</p></div>
-        <div className="grid gap-3 md:grid-cols-3">
-          {supportOptions.map((item) => { const Icon = item.icon; return <button key={item.id} onClick={() => setSupport(item)} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-left hover:border-primary/30"><span className="rounded-xl bg-primary/10 p-3 text-primary"><Icon size={21}/></span><span className="min-w-0 flex-1"><strong className="block text-sm text-ink">{item.title}</strong><small className="text-xs text-ink-muted">{item.subtitle}</small></span><ArrowRight size={17} className="text-ink-muted"/></button> })}
+        <div><p className="text-xs font-bold tracking-widest text-primary">TIDAK HARUS SELALU KE PSIKOLOG</p><h2 className="mt-1 break-words break-words text-lg font-bold text-ink sm:text-xl sm:text-2xl">Dukungan Terdekat</h2><p className="mt-1 text-sm text-ink-muted">Kamu juga bisa mulai dari orang yang kamu percaya.</p></div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 md:grid-cols-3">
+          {supportOptions.map((item) => { const Icon = item.icon; return <button key={item.id} onClick={() => setSupport(item)} className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-white p-3 text-left sm:rounded-2xl sm:p-4 hover:border-primary/30"><span className="rounded-xl bg-primary/10 p-3 text-primary"><Icon size={21}/></span><span className="min-w-0 flex-1"><strong className="block text-sm text-ink">{item.title}</strong><small className="text-xs text-ink-muted">{item.subtitle}</small></span><ArrowRight size={17} className="text-ink-muted"/></button> })}
         </div>
       </section>
 
-      <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-line bg-white p-4 sm:p-5 sm:p-6">
         <div className="flex items-start gap-3"><MessageCircle size={22} className="mt-1 text-primary"/><div className="flex-1"><p className="text-xs font-bold tracking-widest text-primary">BANTUAN TAMBAHAN</p><h2 className="mt-1 font-bold text-ink">Bingung harus mulai bicara dari mana?</h2><p className="mt-1 text-sm text-ink-muted">Gunakan contoh kalimat untuk membantu menyampaikan apa yang kamu rasakan.</p><button onClick={() => setShowMessages((v) => !v)} className="mt-3 text-sm font-semibold text-primary">{showMessages ? 'Tutup contoh pesan' : 'Lihat contoh pesan'}</button>
           {showMessages && <div className="mt-4 rounded-xl bg-background p-4"><p className="text-sm leading-6 text-ink">{suggestedMessages[messageIndex]}</p><div className="mt-3 flex items-center gap-2"><button onClick={() => setMessageIndex((i) => (i + suggestedMessages.length - 1) % suggestedMessages.length)} className="rounded-lg border border-line bg-white p-2"><ChevronLeft size={16}/></button><span className="text-xs text-ink-muted">{messageIndex + 1}/{suggestedMessages.length}</span><button onClick={() => setMessageIndex((i) => (i + 1) % suggestedMessages.length)} className="rounded-lg border border-line bg-white p-2"><ChevronRight size={16}/></button><button onClick={copyMessage} className="ml-auto inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white"><Copy size={14}/>{copied ? 'Tersalin' : 'Salin contoh pesan'}</button></div></div>}
         </div></div>
       </section>
 
-      <section className="flex gap-3 rounded-xl border border-line bg-white p-4 text-xs leading-6 text-ink-muted"><Info size={17} className="mt-0.5 shrink-0"/><p><strong>Informasi layanan:</strong> MOODY Konsul merupakan sarana informasi dan akses dukungan, bukan pengganti diagnosis atau pemeriksaan langsung oleh tenaga profesional.</p></section>
+      <section className="flex items-start gap-3 rounded-xl border border-line bg-white p-3 text-xs leading-6 sm:p-4 text-ink-muted"><Info size={17} className="mt-0.5 shrink-0"/><p><strong>Informasi layanan:</strong> MOODY Konsul merupakan sarana informasi dan akses dukungan, bukan pengganti diagnosis atau pemeriksaan langsung oleh tenaga profesional.</p></section>
       <p className="flex items-center justify-center gap-2 text-center text-xs text-ink-muted"><ShieldCheck size={14}/> Kamu tidak perlu mengisi MOODY Quest terlebih dahulu untuk mengakses MOODY Konsul.</p>
     </div>
   )
 }
+

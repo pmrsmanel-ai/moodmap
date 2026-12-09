@@ -158,7 +158,7 @@ export default function QuestPage() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-7 pb-10">
+    <main className="mx-auto w-full max-w-6xl space-y-5 pb-6 sm:space-y-7 sm:pb-10">
       <PageHero
         eyebrow="MOODY Quest"
         title="Satu langkah kecil setiap hari"
@@ -179,16 +179,16 @@ export default function QuestPage() {
       />
 
       {/* XP SUMMARY */}
-      <section className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-white p-4 shadow-soft">
-          <p className="text-xs text-ink-muted">Total XP</p>
-          <p className="mt-1 text-2xl font-bold text-primary">
+      <section className="grid grid-cols-2 gap-2.5 sm:gap-3">
+        <div className="rounded-xl border border-border bg-white p-3 shadow-soft sm:rounded-2xl sm:p-4">
+          <p className="text-[11px] text-ink-muted sm:text-xs">Total XP</p>
+          <p className="mt-1 text-lg font-bold text-primary sm:text-2xl">
             {loading ? '...' : `${totalXP.toLocaleString('id-ID')} XP`}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-white p-4 shadow-soft">
-          <p className="text-xs text-ink-muted">Level saat ini</p>
-          <p className="mt-1 text-2xl font-bold text-ink">
+        <div className="rounded-xl border border-border bg-white p-3 shadow-soft sm:rounded-2xl sm:p-4">
+          <p className="text-[11px] text-ink-muted sm:text-xs">Level saat ini</p>
+          <p className="mt-1 text-lg font-bold text-ink sm:text-2xl">
             {loading ? '...' : `Level ${level}`}
           </p>
         </div>
@@ -196,44 +196,44 @@ export default function QuestPage() {
 
       {/* DAILY QUEST */}
       <section className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
-        <div className="flex items-center justify-between gap-3 border-b border-border p-5">
+        <div className="flex items-center justify-between gap-3 border-b border-border p-4 sm:p-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-primary sm:text-xs">
               Tantangan hari ini
             </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-ink">
+            <h2 className="mt-1 font-display text-base font-bold leading-snug text-ink sm:text-xl">
               {quest.title}
             </h2>
           </div>
 
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:h-12 sm:w-12 sm:rounded-2xl">
             <QuestIcon size={25} />
           </div>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-7">
-          <p className="text-sm leading-7 text-ink-secondary">
+        <div className="space-y-4 p-4 sm:space-y-5 sm:p-7">
+          <p className="text-xs leading-6 text-ink-secondary sm:text-sm sm:leading-7">
             {quest.description}
           </p>
 
-          <div className="rounded-xl bg-background p-4">
+          <div className="rounded-xl bg-background p-3.5 sm:p-4">
             <div className="flex items-center gap-2 text-primary">
               <Lightbulb size={18} />
               <h3 className="text-sm font-bold">Langkah kecilmu</h3>
             </div>
-            <p className="mt-2 text-sm leading-6 text-ink-secondary">
+            <p className="mt-2 text-xs leading-6 text-ink-secondary sm:text-sm">
               {quest.action}
             </p>
           </div>
 
-          <div className="rounded-xl border border-primary/15 p-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">
+          <div className="rounded-xl border border-primary/15 p-3.5 sm:p-4">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-primary sm:text-xs">
               Pertanyaan refleksi
             </p>
-            <p className="mt-2 font-semibold leading-relaxed text-ink">
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-ink sm:text-base">
               {quest.prompt}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-2 text-[11px] leading-relaxed text-ink-muted sm:text-xs">
               Kamu boleh merenungkannya dalam hati atau menuliskannya
               secara pribadi. Jawaban tidak dikirim atau disimpan oleh aplikasi.
             </p>
@@ -242,7 +242,7 @@ export default function QuestPage() {
           {notice && (
             <div
               role="status"
-              className={`rounded-xl border p-4 text-sm ${
+              className={`rounded-xl border p-3 text-xs sm:p-4 sm:text-sm ${
                 notice.type === 'success'
                   ? 'border-green-200 bg-green-50 text-green-800'
                   : notice.type === 'error'
@@ -255,7 +255,7 @@ export default function QuestPage() {
           )}
 
           {error && (
-            <div className="rounded-xl border border-warning/30 bg-warning-soft p-3 text-sm text-ink-secondary">
+            <div className="rounded-xl border border-warning/30 bg-warning-soft p-3 text-xs leading-relaxed text-ink-secondary sm:text-sm text-ink-secondary">
               Data XP belum dapat dimuat. Kamu masih dapat membaca quest,
               tetapi periksa koneksi sebelum mengklaim reward.
               <button
@@ -273,7 +273,7 @@ export default function QuestPage() {
             type="button"
             onClick={handleCompleteQuest}
             disabled={loading || submitting || isCompleted || Boolean(error)}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-xs font-bold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:px-5 sm:py-3.5 sm:text-sm"
           >
             {submitting ? (
               <>
@@ -306,7 +306,7 @@ export default function QuestPage() {
       <section className="grid gap-4 sm:grid-cols-2">
         <Link
           to="/learn"
-          className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card"
+          className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card sm:rounded-2xl sm:p-5"
         >
           <div>
             <p className="font-semibold text-ink">Lanjutkan belajar</p>
@@ -319,7 +319,7 @@ export default function QuestPage() {
 
         <Link
           to="/rest"
-          className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card"
+          className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card sm:rounded-2xl sm:p-5"
         >
           <div>
             <p className="font-semibold text-ink">Luangkan waktu untuk diri</p>
@@ -332,7 +332,7 @@ export default function QuestPage() {
       </section>
 
       {/* K6 SEPARATION NOTICE */}
-      <section className="flex items-start gap-3 rounded-2xl border border-primary/10 bg-primary-soft/50 p-5">
+      <section className="flex items-start gap-3 rounded-xl border border-primary/10 bg-primary-soft/50 p-4 sm:rounded-2xl sm:p-5">
         <ShieldCheck size={22} className="mt-0.5 shrink-0 text-primary" />
         <div>
           <h3 className="font-bold text-ink">Tentang refleksi dan skrining</h3>

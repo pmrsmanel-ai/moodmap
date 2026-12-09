@@ -21,10 +21,22 @@ export default function XPProgressCard() {
     refreshGamification,
   } = useGamification()
 
+  const safeProgress = Math.min(
+    100,
+    Math.max(0, Number(levelProgress) || 0)
+  )
+
   if (loading) {
     return (
-      <section className="xp-card xp-card-loading">
-        <div className="xp-card-skeleton" />
+      <section
+        className="xp-card xp-card-loading"
+        aria-live="polite"
+      >
+        <div className="xp-card-skeleton">
+          <div className="xp-skeleton-heading" />
+          <div className="xp-skeleton-number" />
+          <div className="xp-skeleton-track" />
+        </div>
         <p>Memuat perjalananmu...</p>
       </section>
     )
@@ -33,6 +45,10 @@ export default function XPProgressCard() {
   if (error) {
     return (
       <section className="xp-card xp-card-error">
+        <div className="xp-error-icon">
+          <Sparkles size={22} />
+        </div>
+
         <p>Progres belum dapat dimuat.</p>
 
         <button
@@ -47,6 +63,7 @@ export default function XPProgressCard() {
 
   return (
     <section className="xp-card">
+
       {/* HEADER */}
       <div className="xp-card-header">
         <div className="xp-card-heading">
@@ -54,7 +71,7 @@ export default function XPProgressCard() {
             <Sparkles size={20} />
           </span>
 
-          <div>
+          <div className="xp-card-title">
             <span className="xp-card-eyebrow">
               YOUR JOURNEY
             </span>
@@ -65,7 +82,7 @@ export default function XPProgressCard() {
 
         <div className="xp-level-badge">
           <Trophy size={15} />
-          Level {level}
+          <span>Level {level}</span>
         </div>
       </div>
 
@@ -73,21 +90,23 @@ export default function XPProgressCard() {
       <div className="xp-total">
         <div>
           <strong>
-            {totalXP.toLocaleString('id-ID')}
+            {(Number(totalXP) || 0).toLocaleString('id-ID')}
           </strong>
 
           <span>XP terkumpul</span>
         </div>
 
-        <Star size={25} />
+        <div className="xp-total-star">
+          <Star size={25} />
+        </div>
       </div>
 
       {/* LEVEL PROGRESS */}
       <div className="xp-progress-info">
-        <span>Menuju Level {level + 1}</span>
+        <span>Menuju Level {Number(level || 0) + 1}</span>
 
         <strong>
-          {currentLevelXP} / 200 XP
+          {Number(currentLevelXP) || 0} / 200 XP
         </strong>
       </div>
 
@@ -95,22 +114,22 @@ export default function XPProgressCard() {
         className="xp-progress-track"
         role="progressbar"
         aria-label="Progres menuju level berikutnya"
-        aria-valuenow={Math.round(levelProgress)}
+        aria-valuenow={Math.round(safeProgress)}
         aria-valuemin={0}
         aria-valuemax={100}
       >
         <div
           className="xp-progress-fill"
           style={{
-            width: `${Math.min(100, Math.max(0, levelProgress))}%`,
+            width: `${safeProgress}%`,
           }}
         />
       </div>
 
       {/* FOOTER */}
       <div className="xp-card-footer">
-        <span>
-          {xpToNextLevel} XP menuju level berikutnya
+        <span className="xp-next-level">
+          {Number(xpToNextLevel) || 0} XP menuju level berikutnya
         </span>
 
         <span className="xp-card-motivation">
@@ -118,6 +137,7 @@ export default function XPProgressCard() {
           <ArrowUpRight size={14} />
         </span>
       </div>
+
     </section>
   )
 }

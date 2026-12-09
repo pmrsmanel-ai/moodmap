@@ -10,6 +10,8 @@ import MoodyFloatingGuide from '../components/common/MoodyFloatingGuide'
 import { useAuth } from '../contexts/AuthContext'
 import { logoutUser } from '../services/authService'
 
+const LOGO_URL = `${import.meta.env.BASE_URL}assets/moody/moodmap-logo.png`
+
 export default function DashboardLayout() {
   const [loggingOut, setLoggingOut] = useState(false)
 
@@ -36,8 +38,9 @@ export default function DashboardLayout() {
     'Pengguna'
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="flex min-h-screen">
+    <div className="min-h-screen min-h-dvh bg-background">
+
+      <div className="flex min-h-screen min-h-dvh">
 
         {/* DESKTOP SIDEBAR */}
         <aside className="hidden w-64 shrink-0 border-r border-border bg-white lg:block">
@@ -46,53 +49,58 @@ export default function DashboardLayout() {
           </div>
         </aside>
 
-        {/* MAIN CONTENT */}
-        <div className="min-w-0 flex-1 pb-24 lg:pb-0">
+        {/* MAIN AREA */}
+        <div className="flex min-w-0 flex-1 flex-col">
 
           {/* TOPBAR */}
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-white/95 px-4 backdrop-blur-lg lg:px-8">
+          <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-border bg-white/95 px-3 backdrop-blur-lg sm:h-16 sm:px-5 lg:px-8">
 
             {/* BRANDING */}
-            <div>
-              {/* Mobile Logo */}
+            <div className="min-w-0">
+
+              {/* MOBILE BRAND */}
               <div className="flex items-center gap-2 lg:hidden">
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/moody/moodmap-logo.png`}
+                  src={LOGO_URL}
                   alt="MOODMAP Logo"
-                  className="h-9 w-9 shrink-0 object-contain"
+                  className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
                 />
 
-                <div className="leading-tight">
-                  <p className="font-display text-base font-bold text-primary">
+                <div className="min-w-0 leading-tight">
+                  <p className="font-display text-sm font-bold text-primary sm:text-base">
                     MOODMAP
                   </p>
-                  <p className="text-[10px] text-ink-muted">
+
+                  <p className="truncate text-[9px] text-ink-muted sm:text-[10px]">
                     Mental Wellness Platform
                   </p>
                 </div>
               </div>
 
-              {/* Desktop Subtitle */}
+              {/* DESKTOP BRAND */}
               <p className="hidden text-sm text-ink-muted lg:block">
                 Your Mental Wellness Journey
               </p>
+
             </div>
 
             {/* USER & LOGOUT */}
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
 
+              {/* USER NAME */}
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold text-ink">
+                <p className="max-w-36 truncate text-sm font-semibold text-ink">
                   {displayName}
                 </p>
-                <p className="text-xs text-ink-muted">
+
+                <p className="text-[10px] text-ink-muted sm:text-xs">
                   Pengguna MOODMAP
                 </p>
               </div>
 
               {/* USER AVATAR */}
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft text-primary">
-                <UserRound size={19} />
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-soft text-primary sm:h-9 sm:w-9">
+                <UserRound size={18} />
               </div>
 
               {/* LOGOUT BUTTON */}
@@ -100,10 +108,11 @@ export default function DashboardLayout() {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="flex items-center gap-2 rounded-xl border border-danger/20 px-3 py-2 text-sm font-semibold text-danger transition hover:bg-danger/10 disabled:opacity-50"
-                aria-label="Logout"
+                className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-danger/20 px-2.5 text-xs font-semibold text-danger transition hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:gap-2 sm:px-3 sm:text-sm"
+                aria-label={loggingOut ? 'Sedang keluar' : 'Logout'}
               >
-                <LogOut size={17} />
+                <LogOut size={16} />
+
                 <span className="hidden sm:inline">
                   {loggingOut ? 'Keluar...' : 'Logout'}
                 </span>
@@ -113,9 +122,12 @@ export default function DashboardLayout() {
           </header>
 
           {/* PAGE CONTENT */}
-          <main className="mx-auto w-full max-w-7xl p-4 sm:p-5 lg:p-8">
-            <Outlet />
+          <main className="min-w-0 flex-1 px-3 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pb-28 sm:pt-5 lg:px-8 lg:pb-8 lg:pt-8">
+            <div className="mx-auto w-full max-w-7xl">
+              <Outlet />
+            </div>
           </main>
+
         </div>
       </div>
 

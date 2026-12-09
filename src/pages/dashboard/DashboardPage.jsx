@@ -1,7 +1,7 @@
+﻿
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Sparkles,
   BookOpen,
   Target,
   Heart,
@@ -134,8 +134,9 @@ export default function DashboardPage() {
   }).format(new Date())
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 pb-8">
+    <div className="mx-auto w-full max-w-6xl space-y-5 pb-5 sm:space-y-7 sm:pb-8">
 
+      {/* HERO */}
       <PageHero
         eyebrow="Mental Wellness Journey"
         intro={`${getGreeting()},`}
@@ -143,59 +144,58 @@ export default function DashboardPage() {
         description="Senang melihatmu kembali. Mari luangkan waktu untuk memahami perasaan dan mengenali dirimu."
         image="moody-main.png"
         meta={
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">
             <CalendarDays size={14} />
             {formattedDate}
           </span>
         }
       />
 
-      {/* PROFILE STATUS */}
+      {/* PROFILE ERROR */}
       {error && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning-soft p-4">
-          <p className="text-sm text-ink-secondary">
+        <div className="flex flex-col gap-3 rounded-xl border border-warning/30 bg-warning-soft p-3 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-4">
+          <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
             {error}
           </p>
 
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="flex shrink-0 items-center gap-2 text-sm font-semibold text-primary"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg py-1 text-xs font-semibold text-primary transition hover:opacity-75 sm:text-sm"
           >
-            <RefreshCw size={15} />
+            <RefreshCw size={14} />
             Coba lagi
           </button>
         </div>
       )}
 
       {/* USER PROFILE */}
-      <section className="rounded-2xl border border-border bg-white p-5 shadow-soft">
-
-        <div className="flex items-center gap-4">
+      <section className="rounded-xl border border-border bg-white p-3 shadow-soft sm:rounded-2xl sm:p-5">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
 
           {profile?.avatar_url ? (
             <img
               src={profile.avatar_url}
               alt="Foto profil"
-              className="h-14 w-14 rounded-full object-cover"
+              className="h-11 w-11 shrink-0 rounded-full object-cover sm:h-14 sm:w-14"
             />
           ) : (
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xl font-bold text-primary">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary sm:h-14 sm:w-14 sm:text-xl">
               {firstName.charAt(0).toUpperCase()}
             </div>
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="font-semibold text-ink">
+            <p className="truncate text-sm font-semibold text-ink sm:text-base">
               {loading ? 'Memuat profil...' : fullName}
             </p>
 
-            <p className="truncate text-sm text-ink-muted">
-              {user?.email}
+            <p className="truncate text-[11px] text-ink-muted sm:text-sm">
+              {user?.email || 'Email tidak tersedia'}
             </p>
 
             {profile?.education_level && (
-              <p className="mt-1 text-xs text-primary">
+              <p className="mt-0.5 truncate text-[10px] font-medium text-primary sm:mt-1 sm:text-xs">
                 {profile.education_level}
               </p>
             )}
@@ -203,7 +203,7 @@ export default function DashboardPage() {
 
           <Link
             to="/profile"
-            className="rounded-xl bg-primary-soft px-3 py-2 text-xs font-semibold text-primary hover:bg-primary/10"
+            className="shrink-0 rounded-lg bg-primary-soft px-3 py-2 text-[11px] font-semibold text-primary transition hover:bg-primary/10 sm:rounded-xl sm:px-4 sm:text-xs"
           >
             Profil
           </Link>
@@ -211,25 +211,25 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* GAMIFICATION - XP PROGRESS */}
+      {/* XP PROGRESS */}
       <section>
         <XPProgressCard />
       </section>
 
       {/* MODULES */}
-      <section className="space-y-4">
+      <section className="space-y-3 sm:space-y-4">
 
         <div>
-          <h2 className="font-display text-xl font-bold text-ink">
+          <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
             Jelajahi MOODMAP
           </h2>
 
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
             Pilih aktivitas yang ingin kamu lakukan hari ini.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4">
 
           {modules.map((module) => {
             const Icon = module.icon
@@ -238,26 +238,28 @@ export default function DashboardPage() {
               <Link
                 key={module.path}
                 to={module.path}
-                className="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 shadow-soft transition duration-250 hover:-translate-y-1 hover:shadow-card"
+                className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white p-3 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:shadow-card sm:gap-4 sm:rounded-2xl sm:p-5"
               >
 
-                <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${module.color}`}>
-                  <Icon size={26} />
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl ${module.color}`}
+                >
+                  <Icon size={21} className="sm:h-[26px] sm:w-[26px]" />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-ink">
+                  <h3 className="text-sm font-semibold text-ink sm:text-base">
                     {module.title}
                   </h3>
 
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-ink-muted sm:mt-1 sm:text-xs">
                     {module.description}
                   </p>
                 </div>
 
                 <ArrowRight
-                  size={19}
-                  className="shrink-0 text-ink-muted transition group-hover:translate-x-1 group-hover:text-primary"
+                  size={17}
+                  className="shrink-0 text-ink-muted transition group-hover:translate-x-1 group-hover:text-primary sm:h-[19px] sm:w-[19px]"
                 />
 
               </Link>
@@ -268,20 +270,20 @@ export default function DashboardPage() {
       </section>
 
       {/* DAILY REMINDER */}
-      <section className="relative overflow-hidden rounded-2xl border border-primary/10 bg-primary-soft/50 p-5 sm:p-6">
+      <section className="relative overflow-hidden rounded-xl border border-primary/10 bg-primary-soft/50 p-3.5 sm:rounded-2xl sm:p-6">
 
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3 sm:gap-4">
 
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary">
-            <Smile size={23} />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary sm:h-11 sm:w-11 sm:rounded-xl">
+            <Smile size={20} className="sm:h-[23px] sm:w-[23px]" />
           </div>
 
-          <div>
-            <h3 className="font-semibold text-ink">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold text-ink sm:text-base">
               Jangan lupa dirimu sendiri 💜
             </h3>
 
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:mt-2 sm:text-sm">
               Tidak apa-apa jika hari ini terasa berat.
               Kenali emosimu, hargai prosesmu, dan berikan
               dirimu waktu untuk bertumbuh.
@@ -294,6 +296,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-
-
