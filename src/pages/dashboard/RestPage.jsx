@@ -334,9 +334,13 @@ export default function RestPage() {
     filter.frequency.setValueAtTime(isInhale ? 850 : 620, now)
     filter.Q.setValueAtTime(0.45, now)
 
+    // Volume dinaikkan agar tetap terdengar jelas di speaker ponsel,
+    // dengan fade-in/fade-out supaya suara tidak muncul secara mengejutkan.
+    const peakVolume = isInhale ? 0.12 : 0.105
+
     gain.gain.setValueAtTime(0.0001, now)
-    gain.gain.exponentialRampToValueAtTime(0.018, now + 0.65)
-    gain.gain.setValueAtTime(0.018, now + Math.max(0.7, duration - 1))
+    gain.gain.exponentialRampToValueAtTime(peakVolume, now + 0.65)
+    gain.gain.setValueAtTime(peakVolume, now + Math.max(0.7, duration - 1))
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
 
     source.connect(filter)
