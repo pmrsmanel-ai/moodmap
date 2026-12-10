@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import {
@@ -17,6 +17,8 @@ import {
   Lock,
   Star,
   Gift,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 
 import PageHero from './PageHero'
@@ -262,6 +264,124 @@ export default function RestPage() {
 
   const [elapsed, setElapsed] = useState(0)
   const [isRunning, setIsRunning] = useState(false)
+  const [soundEnabled, setSoundEnabled] = useState(true)
+
+  const audioContextRef = useRef(null)
+  const breathingSoundRef = useRef(null)
+
+  // Audio dibuat setelah interaksi pengguna agar sesuai kebijakan autoplay browser.
+  function prepareBreathingAudio() {
+    if (typeof window === 'undefined') return
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext
+    if (!AudioContextClass) return
+
+    if (!audioContextRef.current) {
+      audioContextRef.current = new AudioContextClass()
+    }
+
+    if (audioContextRef.current.state === 'suspended') {
+      audioContextRef.current.resume().catch(() => {})
+    }
+  }
+
+  function stopBreathingSound() {
+    const activeSound = breathingSoundRef.current
+    if (!activeSound) return
+
+    try {
+      activeSound.gain.gain.cancelScheduledValues(audioContextRef.current.currentTime)
+      activeSound.gain.gain.setTargetAtTime(
+        0,
+        audioContextRef.current.currentTime,
+        0.08,
+      )
+      activeSound.source.stop(audioContextRef.current.currentTime + 0.35)
+    } catch {
+      // Sumber suara mungkin sudah selesai secara alami.
+    }
+
+    breathingSoundRef.current = null
+  }
+
+  function playBreathingSound(isInhale) {
+    const audioContext = audioContextRef.current
+    if (!audioContext || audioContext.state !== 'running') return
+
+    stopBreathingSound()
+
+    const duration = isInhale ? 4 : 6
+    const sampleRate = audioContext.sampleRate
+    const buffer = audioContext.createBuffer(
+      1,
+      sampleRate * duration,
+      sampleRate,
+    )
+    const channel = buffer.getChannelData(0)
+
+    // Noise berfilter menghasilkan hembusan udara yang halus, tanpa nada tajam.
+    for (let index = 0; index < channel.length; index += 1) {
+      channel[index] = (Math.random() * 2 - 1) * 0.7
+    }
+
+    const source = audioContext.createBufferSource()
+    const filter = audioContext.createBiquadFilter()
+    const gain = audioContext.createGain()
+    const now = audioContext.currentTime
+
+    source.buffer = buffer
+    filter.type = 'lowpass'
+    filter.frequency.setValueAtTime(isInhale ? 850 : 620, now)
+    filter.Q.setValueAtTime(0.45, now)
+
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(0.018, now + 0.65)
+    gain.gain.setValueAtTime(0.018, now + Math.max(0.7, duration - 1))
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+    source.connect(filter)
+    filter.connect(gain)
+    gain.connect(audioContext.destination)
+
+    source.start(now)
+    source.stop(now + duration)
+
+    breathingSoundRef.current = { source, gain }
+    source.onended = () => {
+      if (breathingSoundRef.current?.source === source) {
+        breathingSoundRef.current = null
+      }
+    }
+  }
+
+  // Bunyi hanya dimulai pada awal fase tarik (0) dan buang (4) napas.
+  useEffect(() => {
+    if (!isRunning || !soundEnabled) return
+
+    const phasePosition = elapsed % 10
+    if (phasePosition === 0) {
+      playBreathingSound(true)
+    } else if (phasePosition === 4) {
+      playBreathingSound(false)
+    }
+  }, [elapsed, isRunning, soundEnabled])
+
+  // Hentikan audio seketika saat latihan dijeda atau suara dimatikan.
+  useEffect(() => {
+    if (!isRunning || !soundEnabled) {
+      stopBreathingSound()
+    }
+  }, [isRunning, soundEnabled])
+
+  useEffect(() => {
+    return () => {
+      stopBreathingSound()
+      if (audioContextRef.current) {
+        audioContextRef.current.close().catch(() => {})
+        audioContextRef.current = null
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (!isRunning) return
@@ -294,6 +414,10 @@ export default function RestPage() {
   const breathingProgress = (elapsed / 60) * 100
 
   function startBreathing() {
+    if (soundEnabled) {
+      prepareBreathingAudio()
+    }
+
     if (elapsed >= 60) {
       setElapsed(0)
     }
@@ -742,6 +866,21 @@ export default function RestPage() {
           </div>
 
           <div className="flex flex-col items-center gap-4 sm:gap-6">
+
+            <button
+              type="button"
+              onClick={() => {
+                setSoundEnabled((current) => !current)
+                if (soundEnabled) stopBreathingSound()
+                else prepareBreathingAudio()
+              }}
+              aria-pressed={soundEnabled}
+              aria-label={soundEnabled ? 'Matikan suara napas' : 'Aktifkan suara napas'}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-4 py-2 text-xs font-semibold text-primary transition hover:bg-primary/10"
+            >
+              {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+              Suara napas {soundEnabled ? 'aktif' : 'nonaktif'}
+            </button>
 
             <div className="relative flex h-52 w-52 items-center justify-center sm:h-64 sm:w-64">
 
