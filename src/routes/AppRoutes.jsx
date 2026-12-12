@@ -13,6 +13,8 @@ import PrivacyPage from '../pages/public/PrivacyPage'
 import AuthPlaceholderPage from '../pages/auth/AuthPlaceholderPage'
 import LoginPage from '../pages/auth/LoginPage'
 import RegisterPage from '../pages/auth/RegisterPage'
+import InitialScreeningPage from '../pages/auth/InitialScreeningPage'
+import AuthCallbackPage from '../pages/auth/AuthCallbackPage'
 
 import DashboardPage from '../pages/dashboard/DashboardPage'
 import ProfilePage from '../pages/dashboard/ProfilePage'
@@ -53,6 +55,8 @@ export default function AppRoutes() {
 
         <Route path="/register" element={<RegisterPage />} />
 
+        <Route path="/auth/callback" element={<AuthCallbackPage />} />
+
         <Route
           path="/forgot-password"
           element={
@@ -77,6 +81,8 @@ export default function AppRoutes() {
 
       {/* PROTECTED ROUTES */}
       <Route element={<ProtectedRoute />}>
+
+        <Route path="/screening" element={<InitialScreeningPage />} />
 
         <Route element={<DashboardLayout />}>
 
@@ -144,6 +150,8 @@ export default function AppRoutes() {
     </Routes>
   )
 }
+
+
 
 
 

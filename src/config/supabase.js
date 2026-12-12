@@ -1,4 +1,5 @@
-﻿import { createClient } from '@supabase/supabase-js'
+﻿
+import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
@@ -12,7 +13,11 @@ export const supabase = isSupabaseConfigured
       auth: {
         autoRefreshToken: true,
         persistSession: true,
-        detectSessionInUrl: true,
+
+        // PKCE: kode autentikasi ditukar secara eksplisit
+        // pada halaman AuthCallbackPage.
+        flowType: 'pkce',
+        detectSessionInUrl: false,
       },
     })
   : null

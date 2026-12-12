@@ -1,8 +1,13 @@
 ﻿import { getSupabaseClient } from '../config/supabase'
 
-// ==========================================
+// URL callback untuk verifikasi email.
+// Menggunakan query parameter agar tidak bertabrakan
+// dengan fragment yang digunakan HashRouter.
+function getAuthRedirectUrl() {
+  return `${window.location.origin}${window.location.pathname}?auth_callback=1#/auth/callback`
+}
+
 // REGISTER USER
-// ==========================================
 export async function registerUser({ fullName, email, password }) {
   const supabase = getSupabaseClient()
 
@@ -13,18 +18,31 @@ export async function registerUser({ fullName, email, password }) {
       data: {
         full_name: fullName.trim(),
       },
-      emailRedirectTo: `${window.location.origin}${window.location.pathname}#/login`,
+      emailRedirectTo: getAuthRedirectUrl(),
     },
   })
 
   if (error) throw error
-
   return data
 }
 
-// ==========================================
+// RESEND SIGNUP VERIFICATION
+export async function resendSignupVerification(email) {
+  const supabase = getSupabaseClient()
+
+  const { data, error } = await supabase.auth.resend({
+    type: 'signup',
+    email: email.trim().toLowerCase(),
+    options: {
+      emailRedirectTo: getAuthRedirectUrl(),
+    },
+  })
+
+  if (error) throw error
+  return data
+}
+
 // LOGIN USER
-// ==========================================
 export async function loginUser({ email, password }) {
   const supabase = getSupabaseClient()
 
@@ -34,13 +52,10 @@ export async function loginUser({ email, password }) {
   })
 
   if (error) throw error
-
   return data
 }
 
-// ==========================================
 // LOGOUT USER
-// ==========================================
 export async function logoutUser() {
   const supabase = getSupabaseClient()
 
@@ -49,9 +64,7 @@ export async function logoutUser() {
   if (error) throw error
 }
 
-// ==========================================
 // SEND PASSWORD RESET
-// ==========================================
 export async function sendPasswordReset(email) {
   const supabase = getSupabaseClient()
 
@@ -65,13 +78,10 @@ export async function sendPasswordReset(email) {
     )
 
   if (error) throw error
-
   return data
 }
 
-// ==========================================
 // UPDATE USER PASSWORD
-// ==========================================
 export async function updateUserPassword(password) {
   const supabase = getSupabaseClient()
 
@@ -80,6 +90,5 @@ export async function updateUserPassword(password) {
   })
 
   if (error) throw error
-
   return data
 }

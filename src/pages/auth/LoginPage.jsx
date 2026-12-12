@@ -1,8 +1,18 @@
 ﻿
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
-import { loginUser } from '../../services/authService'
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  RefreshCw,
+} from 'lucide-react'
+
+import {
+  loginUser,
+  resendSignupVerification,
+} from '../../services/authService'
 
 const LOGO_URL = `${import.meta.env.BASE_URL}assets/moody/moodmap-logo.png`
 
@@ -13,12 +23,20 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+
   const [loading, setLoading] = useState(false)
+  const [resending, setResending] = useState(false)
+
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [needsVerification, setNeedsVerification] = useState(false)
 
   async function handleSubmit(e) {
     e.preventDefault()
+
     setError('')
+    setSuccess('')
+    setNeedsVerification(false)
     setLoading(true)
 
     try {
@@ -29,13 +47,47 @@ export default function LoginPage() {
 
       navigate(target, { replace: true })
     } catch (err) {
-      setError(
-        err.message === 'Invalid login credentials'
-          ? 'Email atau password tidak sesuai.'
-          : err.message || 'Terjadi kesalahan. Silakan coba lagi.'
-      )
+      const message = err.message || ''
+
+      if (message.toLowerCase().includes('email not confirmed')) {
+        setError(
+          'Email kamu belum diverifikasi. Silakan periksa email atau kirim ulang tautan verifikasi.'
+        )
+        setNeedsVerification(true)
+      } else if (
+        message === 'Invalid login credentials'
+      ) {
+        setError('Email atau password tidak sesuai.')
+      } else {
+        setError(message || 'Terjadi kesalahan. Silakan coba lagi.')
+      }
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleResendVerification() {
+    if (!email.trim()) {
+      setError('Masukkan alamat email terlebih dahulu.')
+      return
+    }
+
+    setError('')
+    setSuccess('')
+    setResending(true)
+
+    try {
+      await resendSignupVerification(email)
+
+      setSuccess(
+        'Email verifikasi baru berhasil diminta. Silakan periksa kotak masuk atau folder spam.'
+      )
+    } catch (err) {
+      setError(
+        err.message || 'Gagal mengirim ulang email verifikasi. Silakan coba lagi nanti.'
+      )
+    } finally {
+      setResending(false)
     }
   }
 
@@ -155,10 +207,38 @@ export default function LoginPage() {
               </div>
             )}
 
+            {/* RESEND VERIFICATION */}
+            {needsVerification && (
+              <button
+                type="button"
+                onClick={handleResendVerification}
+                disabled={resending || !email.trim()}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RefreshCw
+                  size={16}
+                  className={resending ? 'animate-spin' : ''}
+                />
+                {resending
+                  ? 'Mengirim Email...'
+                  : 'Kirim Ulang Email Verifikasi'}
+              </button>
+            )}
+
+            {/* SUCCESS */}
+            {success && (
+              <div
+                role="status"
+                className="rounded-xl bg-success-soft p-3 text-xs leading-relaxed text-ink sm:text-sm"
+              >
+                {success}
+              </div>
+            )}
+
             {/* SUBMIT */}
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || resending}
               className="flex w-full items-center justify-center rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60 sm:py-3.5"
             >
               {loading ? 'Memproses...' : 'Masuk ke MOODMAP'}
@@ -177,7 +257,6 @@ export default function LoginPage() {
               Daftar Sekarang
             </Link>
           </p>
-
         </div>
 
         <p className="mt-4 text-center text-[10px] text-ink-muted sm:mt-6 sm:text-xs">
