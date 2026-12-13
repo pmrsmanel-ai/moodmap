@@ -1,7 +1,10 @@
-
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, AlertCircle, LoaderCircle } from 'lucide-react'
+import {
+  CheckCircle2,
+  AlertCircle,
+  LoaderCircle,
+} from 'lucide-react'
 
 import { getSupabaseClient } from '../../config/supabase'
 
@@ -12,56 +15,69 @@ export default function AuthCallbackPage() {
 
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState(
-    'Sedang memverifikasi akun MOODMAP...'
+    'Sedang memverifikasi email kamu...'
   )
 
   useEffect(() => {
     if (started.current) return
-
     started.current = true
 
     async function verifyCallback() {
       try {
         const params = new URLSearchParams(window.location.search)
 
-        const code = params.get('code')
+        const tokenHash = params.get('token_hash')
+        const type = params.get('type')
         const callbackError =
-          params.get('error_description') ||
-          params.get('error')
+          params.get('error_description') || params.get('error')
 
         if (callbackError) {
+          throw new Error(callbackError.replace(/\+/g, ' '))
+        }
+
+        if (!tokenHash) {
           throw new Error(
-            callbackError.replace(/\+/g, ' ')
+            'Token verifikasi tidak ditemukan. Silakan minta email verifikasi baru.'
           )
         }
 
-        if (!code) {
-          throw new Error(
-            'Kode verifikasi tidak ditemukan. Silakan minta email verifikasi baru.'
-          )
+        if (type !== 'email') {
+          throw new Error('Jenis verifikasi email tidak valid.')
         }
 
         const supabase = getSupabaseClient()
 
-        const { error } =
-          await supabase.auth.exchangeCodeForSession(code)
+        const { data, error } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: 'email',
+        })
 
         if (error) throw error
 
+        if (!data?.session) {
+          throw new Error(
+            'Email berhasil diverifikasi, tetapi sesi belum terbentuk. Silakan login.'
+          )
+        }
+
+        // Hapus token dari URL setelah proses verifikasi.
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname + window.location.hash
+        )
+
         setStatus('success')
         setMessage(
-          'Email berhasil diverifikasi! Akun MOODMAP kamu sekarang sudah aktif. Silakan login untuk melanjutkan.'
+          'Email berhasil diverifikasi! Akun MOODMAP kamu sudah aktif. Silakan lanjut ke skrining awal.'
         )
       } catch (error) {
-        console.error(
-          '[MOODMAP] Auth callback error:',
-          error
-        )
+        console.error('[MOODMAP] Email verification error:', error)
 
         setStatus('error')
         setMessage(
           error.message ||
-          'Verifikasi akun gagal. Silakan minta email verifikasi baru.'
+          'Verifikasi email gagal. Silakan minta email verifikasi baru.'
         )
       }
     }
@@ -86,30 +102,24 @@ export default function AuthCallbackPage() {
         </h1>
 
         {status === 'loading' && (
-          <div className="mb-4">
-            <LoaderCircle
-              className="mx-auto animate-spin text-primary"
-              size={42}
-            />
-          </div>
+          <LoaderCircle
+            className="mx-auto mb-4 animate-spin text-primary"
+            size={46}
+          />
         )}
 
         {status === 'success' && (
-          <div className="mb-4">
-            <CheckCircle2
-              className="mx-auto text-green-600"
-              size={46}
-            />
-          </div>
+          <CheckCircle2
+            className="mx-auto mb-4 text-green-600"
+            size={46}
+          />
         )}
 
         {status === 'error' && (
-          <div className="mb-4">
-            <AlertCircle
-              className="mx-auto text-danger"
-              size={46}
-            />
-          </div>
+          <AlertCircle
+            className="mx-auto mb-4 text-danger"
+            size={46}
+          />
         )}
 
         <p
@@ -121,29 +131,20 @@ export default function AuthCallbackPage() {
 
         {status === 'success' && (
           <Link
-            to="/login"
+            to="/screening"
             className="mt-6 flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark"
           >
-            Login ke MOODMAP
+            Lanjut ke MOODY Check
           </Link>
         )}
 
         {status === 'error' && (
-          <div className="mt-6 flex flex-col gap-3">
-            <Link
-              to="/login"
-              className="flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark"
-            >
-              Kembali ke Login
-            </Link>
-
-            <Link
-              to="/"
-              className="text-sm font-medium text-primary hover:underline"
-            >
-              Kembali ke Beranda
-            </Link>
-          </div>
+          <Link
+            to="/login"
+            className="mt-6 flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark"
+          >
+            Kembali ke Login
+          </Link>
         )}
 
       </div>
