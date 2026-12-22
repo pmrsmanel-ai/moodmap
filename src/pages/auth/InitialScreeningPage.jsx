@@ -1,5 +1,5 @@
-﻿import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,6 +31,7 @@ const OPTIONS = [
 
 export default function InitialScreeningPage() {
   const { user } = useAuth()
+  const { completeScreening } = useOutletContext()
   const navigate = useNavigate()
 
   const [answers, setAnswers] = useState({})
@@ -135,7 +136,10 @@ export default function InitialScreeningPage() {
 
           <button
             type="button"
-            onClick={() => navigate('/dashboard', { replace: true })}
+            onClick={() => {
+              completeScreening()
+              navigate('/dashboard', { replace: true })
+            }}
             className="w-full rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
           >
             Lanjut ke Dashboard

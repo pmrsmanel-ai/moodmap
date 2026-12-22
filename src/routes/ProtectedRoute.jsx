@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 
 import { useAuth } from '../contexts/AuthContext'
@@ -98,5 +98,5 @@ export default function ProtectedRoute() {
     return <Navigate to="/dashboard" replace />
   }
 
-  return <Outlet />
+  return <Outlet context={{ completeScreening: () => setScreeningDone(true) }} />
 }
