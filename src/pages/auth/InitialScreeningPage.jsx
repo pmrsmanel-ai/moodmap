@@ -13,23 +13,20 @@ import { useAuth } from '../../contexts/AuthContext'
 import { saveInitialScreening } from '../../services/screeningService'
 
 const QUESTIONS = [
-  'Saya merasa sedih atau suasana hati saya menurun.',
-  'Saya merasa cemas atau khawatir berlebihan terhadap sesuatu.',
-  'Saya merasa sulit menenangkan pikiran ketika menghadapi masalah.',
-  'Saya kehilangan semangat untuk melakukan aktivitas yang biasanya saya sukai.',
-  'Saya mengalami kesulitan berkonsentrasi saat belajar atau melakukan kegiatan.',
-  'Saya merasa kelelahan secara emosional meskipun tidak melakukan banyak aktivitas.',
-  'Saya mengalami kesulitan tidur atau waktu tidur saya menjadi tidak teratur.',
-  'Saya merasa terbebani oleh tuntutan sekolah, keluarga, atau lingkungan sekitar.',
-  'Saya merasa kesepian atau kurang memiliki seseorang untuk berbagi cerita.',
-  'Kondisi emosional saya mengganggu aktivitas sehari-hari.',
+  'Seberapa sering kamu merasa gugup?',
+  'Seberapa sering kamu merasa putus asa?',
+  'Seberapa sering kamu merasa gelisah atau tidak bisa diam?',
+  'Seberapa sering kamu merasa sangat sedih sehingga tidak ada sesuatu yang dapat membuatmu merasa lebih baik?',
+  'Seberapa sering kamu merasa bahwa segala sesuatu membutuhkan usaha yang sangat besar?',
+  'Seberapa sering kamu merasa tidak berharga?',
 ]
 
 const OPTIONS = [
   { label: 'Tidak pernah', score: 0 },
-  { label: 'Beberapa hari', score: 1 },
-  { label: 'Lebih dari separuh hari', score: 2 },
-  { label: 'Hampir setiap hari', score: 3 },
+  { label: 'Sedikit waktu', score: 1 },
+  { label: 'Sebagian waktu', score: 2 },
+  { label: 'Hampir sepanjang waktu', score: 3 },
+  { label: 'Sepanjang waktu', score: 4 },
 ]
 
 export default function InitialScreeningPage() {
@@ -61,12 +58,18 @@ export default function InitialScreeningPage() {
       return
     }
 
+    if (!user?.id) {
+      setError('Sesi akun tidak ditemukan. Silakan login kembali.')
+      return
+    }
+
     setLoading(true)
     setError('')
 
     try {
       const answerData = QUESTIONS.map((text, index) => ({
         question: index + 1,
+        question_text: text,
         answer: answers[index],
         answer_label: OPTIONS.find(
           (option) => option.score === answers[index]
@@ -82,7 +85,7 @@ export default function InitialScreeningPage() {
       setFinalScore(result.total_score)
       setCompleted(true)
     } catch (err) {
-      console.error('[MOODMAP] Screening error:', err)
+      console.error('[MOODMAP] K6 screening error:', err)
       setError(err.message || 'Skrining gagal disimpan. Silakan coba lagi.')
     } finally {
       setLoading(false)
@@ -97,35 +100,41 @@ export default function InitialScreeningPage() {
             <CheckCircle2 className="text-green-600" size={38} />
           </div>
 
-          <h1 className="text-2xl font-bold text-ink">
-            Terima Kasih!
+          <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+            MOODY CHECK · K6
+          </span>
+
+          <h1 className="mt-4 text-2xl font-bold text-ink">
+            Skrining Selesai!
           </h1>
 
           <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Kamu sudah menyelesaikan skrining awal MOODY Check.
-            Jawabanmu berhasil disimpan.
+            Terima kasih telah meluangkan waktu untuk mengenali pengalaman
+            emosionalmu. Jawaban skrining awal berhasil disimpan.
           </p>
 
           <div className="my-6 rounded-2xl bg-background p-5">
             <p className="text-xs text-ink-muted">
-              Skor refleksi awal
+              Total skor K6
             </p>
             <p className="mt-1 text-4xl font-bold text-primary">
               {finalScore}
-              <span className="text-lg font-medium text-ink-muted"> / 30</span>
+              <span className="text-lg font-medium text-ink-muted"> / 24</span>
             </p>
             <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-              Skor ini menggambarkan frekuensi jawabanmu dan bukan diagnosis
-              atau penilaian tingkat keparahan gangguan mental.
+              Skor merupakan hasil skrining awal dan bukan diagnosis.
+              Interpretasi lebih lanjut perlu mempertimbangkan kondisi
+              dan kebutuhan masing-masing individu.
             </p>
           </div>
 
           <p className="mb-6 text-sm leading-relaxed text-ink-secondary">
-            Terus kenali dirimu, pahami emosimu, dan gunakan fitur MOODMAP
-            untuk mendukung keseharianmu.
+            Kamu dapat melanjutkan perjalanan mengenali diri dan menjaga
+            kesejahteraan emosional bersama MOODMAP.
           </p>
 
           <button
+            type="button"
             onClick={() => navigate('/dashboard', { replace: true })}
             className="w-full rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
           >
@@ -139,32 +148,41 @@ export default function InitialScreeningPage() {
   return (
     <div className="min-h-screen bg-background px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
-
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-soft">
             <Heart className="text-primary" size={32} />
           </div>
 
           <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-            MOODY CHECK
+            MOODY CHECK · K6
           </span>
 
           <h1 className="mt-4 text-2xl font-bold text-ink sm:text-3xl">
-            Kenali Kondisimu
+            Kenali Kondisi Emosionalmu
           </h1>
 
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-secondary">
-            Sebelum memulai perjalananmu bersama MOODMAP, mari luangkan
-            waktu untuk mengenali pengalaman emosionalmu.
+            Sebelum memulai perjalananmu bersama MOODMAP, mari mengenali
+            pengalaman emosional yang mungkin kamu alami.
           </p>
         </div>
 
         <div className="rounded-2xl border border-border bg-white p-5 shadow-card sm:p-8">
+          <div className="mb-6 rounded-xl border border-primary/10 bg-primary-soft/40 p-4">
+            <h2 className="text-sm font-bold text-ink">
+              Petunjuk pengisian
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
+              Pertanyaan berikut berkaitan dengan pengalamanmu selama
+              30 hari terakhir. Pilih jawaban yang paling sesuai dengan
+              seberapa sering kamu merasakan hal tersebut.
+            </p>
+          </div>
 
           <div className="mb-6">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-ink">
-                Pertanyaan {current + 1} dari 10
+                Pertanyaan {current + 1} dari 6
               </span>
               <span className="text-ink-muted">
                 {Math.round(progress)}% selesai
@@ -181,7 +199,7 @@ export default function InitialScreeningPage() {
 
           <div className="mb-6 rounded-xl bg-background p-4 sm:p-6">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">
-              Dalam 14 hari terakhir
+              Dalam 30 hari terakhir
             </p>
 
             <h2 className="text-lg font-bold leading-relaxed text-ink sm:text-xl">
@@ -202,16 +220,15 @@ export default function InitialScreeningPage() {
                   key={option.score}
                   type="button"
                   onClick={() => chooseAnswer(option.score)}
-                  className={`flex w-full items-center justify-between rounded-xl border p-4 text-left text-sm transition ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left text-sm transition ${
                     isSelected
                       ? 'border-primary bg-primary/5 text-primary'
                       : 'border-border bg-white text-ink hover:border-primary/50'
                   }`}
                 >
                   <span className="font-medium">{option.label}</span>
-
                   <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-full border ${
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       isSelected
                         ? 'border-primary bg-primary'
                         : 'border-border'
@@ -271,7 +288,7 @@ export default function InitialScreeningPage() {
                 ) : (
                   <>
                     <ClipboardCheck size={16} />
-                    Selesaikan
+                    Selesaikan Skrining
                   </>
                 )}
               </button>
@@ -280,10 +297,10 @@ export default function InitialScreeningPage() {
         </div>
 
         <p className="mx-auto mt-5 max-w-xl text-center text-xs leading-relaxed text-ink-muted">
-          Skrining ini merupakan refleksi awal internal MOODMAP, bukan
-          diagnosis medis atau psikologis. Jika kamu mengalami kesulitan
-          emosional yang mengganggu keseharian, pertimbangkan untuk
-          berbicara dengan orang tepercaya atau tenaga profesional.
+          K6 merupakan instrumen skrining tekanan psikologis. Hasilnya
+          bukan diagnosis medis atau psikologis dan tidak menggantikan
+          konsultasi dengan tenaga profesional. Jika kamu merasa kesulitan,
+          bicaralah dengan orang tepercaya atau tenaga profesional.
         </p>
       </div>
     </div>

@@ -1,7 +1,14 @@
 ﻿import { getSupabaseClient } from '../config/supabase'
 
+const K6_QUESTION_COUNT = 6
+const K6_MAX_SCORE = 24
+
 export async function getInitialScreening(userId) {
   const supabase = getSupabaseClient()
+
+  if (!userId) {
+    throw new Error('ID pengguna tidak ditemukan.')
+  }
 
   const { data, error } = await supabase
     .from('initial_screenings')
@@ -14,18 +21,26 @@ export async function getInitialScreening(userId) {
   return data
 }
 
-export async function saveInitialScreening({
-  userId,
-  answers,
-}) {
+export async function saveInitialScreening({ userId, answers }) {
   const supabase = getSupabaseClient()
 
   if (!userId) {
     throw new Error('Sesi pengguna tidak ditemukan. Silakan login kembali.')
   }
 
-  if (!Array.isArray(answers) || answers.length !== 10) {
-    throw new Error('Seluruh 10 pertanyaan harus dijawab.')
+  if (!Array.isArray(answers) || answers.length !== K6_QUESTION_COUNT) {
+    throw new Error('Skrining K6 harus terdiri dari 6 jawaban.')
+  }
+
+  const validAnswers = answers.every((item, index) => (
+    item.question === index + 1 &&
+    Number.isInteger(item.score) &&
+    item.score >= 0 &&
+    item.score <= 4
+  ))
+
+  if (!validAnswers) {
+    throw new Error('Jawaban skrining K6 tidak valid.')
   }
 
   const totalScore = answers.reduce(
@@ -33,8 +48,8 @@ export async function saveInitialScreening({
     0
   )
 
-  if (totalScore < 0 || totalScore > 30) {
-    throw new Error('Perhitungan skor tidak valid.')
+  if (totalScore < 0 || totalScore > K6_MAX_SCORE) {
+    throw new Error('Perhitungan skor K6 tidak valid.')
   }
 
   const { data: existing, error: checkError } = await supabase
@@ -56,7 +71,7 @@ export async function saveInitialScreening({
       answers,
       total_score: totalScore,
       interpretation:
-        'Hasil refleksi awal MOODY Check. Skor ini bukan diagnosis klinis.',
+        'Hasil skrining K6. Skor merupakan indikator skrining tekanan psikologis dan bukan diagnosis klinis.',
       completed_at: new Date().toISOString(),
     })
     .select()
