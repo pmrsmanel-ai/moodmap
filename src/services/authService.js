@@ -1,4 +1,4 @@
-﻿import { getSupabaseClient } from '../config/supabase'
+import { getSupabaseClient } from '../config/supabase'
 
 // URL callback untuk verifikasi email.
 // Menggunakan query parameter agar tidak bertabrakan
@@ -55,6 +55,27 @@ export async function loginUser({ email, password }) {
   return data
 }
 
+// ANONYMOUS GUEST LOGIN
+export async function signInAsGuest() {
+  const supabase = getSupabaseClient()
+
+  const { data, error } = await supabase.auth.signInAnonymously({
+    options: {
+      data: {
+        full_name: 'Pengguna Demo MOODMAP',
+        account_type: 'demo',
+      },
+    },
+  })
+
+  if (error) throw error
+
+  if (!data.user || !data.session) {
+    throw new Error('Sesi demo gagal dibuat. Silakan coba kembali.')
+  }
+
+  return data
+}
 // LOGOUT USER
 export async function logoutUser() {
   const supabase = getSupabaseClient()

@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -12,6 +12,7 @@ import {
 import {
   loginUser,
   resendSignupVerification,
+  signInAsGuest,
 } from '../../services/authService'
 
 const LOGO_URL = `${import.meta.env.BASE_URL}assets/moody/moodmap-logo.png`
@@ -25,6 +26,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
 
   const [loading, setLoading] = useState(false)
+  const [guestLoading, setGuestLoading] = useState(false)
   const [resending, setResending] = useState(false)
 
   const [error, setError] = useState('')
@@ -66,6 +68,23 @@ export default function LoginPage() {
     }
   }
 
+  async function handleGuestLogin() {
+    setError('')
+    setSuccess('')
+    setGuestLoading(true)
+
+    try {
+      await signInAsGuest()
+      navigate('/screening', { replace: true })
+    } catch (err) {
+      console.error('[MOODMAP] Guest login error:', err)
+      setError(
+        err.message || 'Mode tamu belum tersedia. Silakan coba kembali.'
+      )
+    } finally {
+      setGuestLoading(false)
+    }
+  }
   async function handleResendVerification() {
     if (!email.trim()) {
       setError('Masukkan alamat email terlebih dahulu.')
@@ -245,6 +264,25 @@ export default function LoginPage() {
             </button>
 
           </form>
+
+          <div className="my-4 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs text-ink-muted">ATAU</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleGuestLogin}
+            disabled={guestLoading || loading}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {guestLoading ? 'Menyiapkan Mode Demo...' : 'Coba MOODMAP sebagai Tamu'}
+          </button>
+
+          <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-muted">
+            Tanpa registrasi dan verifikasi email.
+          </p>
 
           <div className="my-4 border-t border-border sm:my-6" />
 
