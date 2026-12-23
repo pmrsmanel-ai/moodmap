@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate, useOutletContext } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -7,6 +7,9 @@ import {
   ClipboardCheck,
   Heart,
   LoaderCircle,
+  MessageCircleHeart,
+  ShieldAlert,
+  Sparkles,
 } from 'lucide-react'
 
 import { useAuth } from '../../contexts/AuthContext'
@@ -29,6 +32,38 @@ const OPTIONS = [
   { label: 'Sepanjang waktu', score: 4 },
 ]
 
+
+function getK6Guidance(score) {
+  if (score >= 13) {
+    return {
+      title: 'Perlu perhatian lebih lanjut',
+      style: 'bg-amber-100 text-amber-800',
+      summary: 'Skor berada pada atau di atas ambang skrining umum K6 untuk indikasi tekanan psikologis serius. Ini merupakan sinyal untuk memperhatikan kesejahteraan emosionalmu, bukan diagnosis.',
+      meaning: 'Jawabanmu menunjukkan bahwa beberapa pengalaman emosional yang ditanyakan mungkin cukup sering kamu rasakan selama 30 hari terakhir.',
+      actions: [
+        'Ceritakan pengalamanmu kepada orang dewasa yang kamu percaya, seperti orang tua, wali, atau guru BK.',
+        'Pertimbangkan berkonsultasi dengan psikolog atau tenaga kesehatan profesional.',
+        'Kenali situasi yang membuat perasaanmu semakin berat.',
+        'Gunakan MOODY Learn dan MOODY Rest sebagai pendamping edukasi dan refleksi, bukan pengganti bantuan profesional.',
+      ],
+      elevated: true,
+    }
+  }
+
+  return {
+    title: 'Tetap jaga kesejahteraan emosional',
+    style: 'bg-green-100 text-green-800',
+    summary: 'Skormu berada di bawah ambang skrining umum K6 untuk indikasi tekanan psikologis serius. Namun, hasil ini tidak berarti kamu bebas dari kesulitan emosional.',
+    meaning: 'Jawabanmu menunjukkan frekuensi pengalaman yang ditanyakan relatif lebih rendah selama 30 hari terakhir. Tetap penting mengenali perasaan dan kebutuhan dirimu.',
+    actions: [
+      'Pertahankan kebiasaan positif seperti istirahat cukup dan aktivitas fisik.',
+      'Kenali hal-hal yang memengaruhi suasana hatimu.',
+      'Gunakan MOODY Learn untuk edukasi dan MOODY Rest untuk relaksasi.',
+      'Jika kesulitan emosional mengganggu aktivitas, kamu tetap dapat mencari bantuan profesional.',
+    ],
+    elevated: false,
+  }
+}
 export default function InitialScreeningPage() {
   const { user } = useAuth()
   const { completeScreening } = useOutletContext()
@@ -94,61 +129,112 @@ export default function InitialScreeningPage() {
   }
 
   if (completed) {
+    const guidance = getK6Guidance(finalScore)
+
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
-        <div className="w-full max-w-lg rounded-3xl border border-border bg-white p-6 text-center shadow-card sm:p-9">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-green-50">
-            <CheckCircle2 className="text-green-600" size={38} />
+      <div className="min-h-screen bg-background px-4 py-8 sm:py-12">
+        <div className="mx-auto w-full max-w-2xl rounded-3xl border border-border bg-white p-5 shadow-card sm:p-9">
+          <div className="text-center">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-green-50">
+              <CheckCircle2 className="text-green-600" size={38} />
+            </div>
+            <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+              MOODY CHECK · K6
+            </span>
+            <h1 className="mt-4 text-2xl font-bold text-ink sm:text-3xl">
+              Skrining Selesai!
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Terima kasih telah meluangkan waktu untuk mengenali pengalaman emosionalmu. Jawaban skrining awal berhasil disimpan.
+            </p>
           </div>
 
-          <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-            MOODY CHECK · K6
-          </span>
-
-          <h1 className="mt-4 text-2xl font-bold text-ink">
-            Skrining Selesai!
-          </h1>
-
-          <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Terima kasih telah meluangkan waktu untuk mengenali pengalaman
-            emosionalmu. Jawaban skrining awal berhasil disimpan.
-          </p>
-
-          <div className="my-6 rounded-2xl bg-background p-5">
-            <p className="text-xs text-ink-muted">
-              Total skor K6
-            </p>
+          <div className="my-6 rounded-2xl bg-background p-5 text-center">
+            <p className="text-sm text-ink-muted">Total skor K6</p>
             <p className="mt-1 text-4xl font-bold text-primary">
-              {finalScore}
-              <span className="text-lg font-medium text-ink-muted"> / 24</span>
+              {finalScore}<span className="text-lg font-medium text-ink-muted"> / 24</span>
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-              Skor merupakan hasil skrining awal dan bukan diagnosis.
-              Interpretasi lebih lanjut perlu mempertimbangkan kondisi
-              dan kebutuhan masing-masing individu.
-            </p>
+            <span className={`mt-4 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${guidance.style}`}>
+              {guidance.title}
+            </span>
           </div>
 
-          <p className="mb-6 text-sm leading-relaxed text-ink-secondary">
-            Kamu dapat melanjutkan perjalanan mengenali diri dan menjaga
-            kesejahteraan emosional bersama MOODMAP.
-          </p>
+          <section className="space-y-5">
+            <div>
+              <h2 className="flex items-center gap-2 text-base font-bold text-ink">
+                <Sparkles size={19} className="text-primary" />
+                Apa arti hasil ini?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{guidance.summary}</p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              completeScreening()
-              navigate('/dashboard', { replace: true })
-            }}
-            className="w-full rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
-          >
-            Lanjut ke Dashboard
-          </button>
+            <div>
+              <h2 className="text-base font-bold text-ink">Gambaran dari jawabanmu</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{guidance.meaning}</p>
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                K6 mengukur enam pengalaman: gugup, putus asa, gelisah, sedih, merasa segala sesuatu membutuhkan usaha besar, dan merasa tidak berharga. Skor bukan diagnosis maupun penjelasan penyebab pengalaman tersebut.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-base font-bold text-ink">Langkah yang bisa kamu lakukan</h2>
+              <ol className="mt-3 space-y-3">
+                {guidance.actions.map((action, index) => (
+                  <li key={index} className="flex gap-3 text-sm leading-relaxed text-ink-secondary">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                      {index + 1}
+                    </span>
+                    <span>{action}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <div className="mt-6 rounded-2xl border border-border bg-background p-4">
+            <div className="flex items-start gap-3">
+              {guidance.elevated
+                ? <ShieldAlert className="mt-0.5 shrink-0 text-amber-600" size={21} />
+                : <Heart className="mt-0.5 shrink-0 text-primary" size={21} />
+              }
+              <div>
+                <h2 className="text-sm font-bold text-ink">Hal penting untuk diingat</h2>
+                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                  K6 adalah skrining awal, bukan diagnosis medis atau psikologis. Interpretasi perlu mempertimbangkan usia, konteks, dan validasi instrumen. Jika merasa tidak aman atau membutuhkan pertolongan segera, hubungi orang dewasa tepercaya dan layanan kesehatan atau darurat setempat.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-7 space-y-3">
+            <button
+              type="button"
+              onClick={() => navigate('/konsul')}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary px-5 py-3.5 text-sm font-semibold text-primary"
+            >
+              <MessageCircleHeart size={18} />
+              Informasi Bantuan Profesional
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                completeScreening()
+                navigate('/dashboard', { replace: true })
+              }}
+              className="w-full rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white"
+            >
+              Lanjut ke Dashboard
+            </button>
+          </div>
+
+          <p className="mt-5 text-center text-xs leading-relaxed text-ink-muted">
+            Ambang skor merupakan acuan skrining umum, bukan batas diagnosis. Hasil perlu ditafsirkan secara hati-hati sesuai karakteristik populasi pengguna.
+          </p>
         </div>
       </div>
     )
   }
-
   return (
     <div className="min-h-screen bg-background px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
@@ -158,7 +244,7 @@ export default function InitialScreeningPage() {
           </div>
 
           <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-            MOODY CHECK · K6
+            MOODY CHECK Â· K6
           </span>
 
           <h1 className="mt-4 text-2xl font-bold text-ink sm:text-3xl">
@@ -310,3 +396,4 @@ export default function InitialScreeningPage() {
     </div>
   )
 }
+
