@@ -34,7 +34,7 @@ const OPTIONS = [
 
 
 function getK6Guidance(score) {
-  if (score >= 13) {
+  if (score >= 12) {
     return {
       title: 'Perlu perhatian lebih lanjut',
       style: 'bg-amber-100 text-amber-800',
@@ -396,4 +396,6 @@ export default function InitialScreeningPage() {
     </div>
   )
 }
+
+
 
